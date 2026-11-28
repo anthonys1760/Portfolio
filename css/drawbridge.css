@@ -624,11 +624,7 @@ body.home .db-ghost {
 	border: 0;
 	border-radius: 0;
 }
-.case-row#drawbridge .case-media {
-	position: relative;
-}
-.db-spot .oss,
-.case-row#drawbridge .oss {
+.db-spot .oss {
 	position: absolute;
 	left: 10px;
 	top: 10px;
