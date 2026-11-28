@@ -1420,6 +1420,9 @@ body.about {
 	--portfolio-hero-gap: 64px;
 	--portfolio-page-end: 72px;
 }
+body.portfolio {
+	--portfolio-hero-gap: 40px;
+}
 body.portfolio .section.started.layout-creative,
 body.about .section.started.layout-creative {
 	margin: 0;
@@ -1446,6 +1449,10 @@ body.about .hero-chat-wrap {
 	margin: 0 auto;
 	padding: 166px 0 48px;
 }
+/* Portfolio hero no longer has the AI reply card — keep bottom padding tight. */
+body.portfolio .hero-chat-wrap {
+	padding-bottom: 24px;
+}
 body.portfolio .hero-name,
 body.portfolio .hero-role,
 body.portfolio .portfolio-support,
@@ -1458,8 +1465,8 @@ body.portfolio .hero-role {
 	margin-bottom: 10px;
 }
 body.portfolio .portfolio-support {
-	margin: 0 0 22px;
-	max-width: 40em;
+	margin: 0;
+	max-width: 60ch;
 	font-size: 18px;
 	font-weight: 400;
 	line-height: 1.45;
@@ -1559,6 +1566,9 @@ body.portfolio .project-archive {
 		padding-top: 194px;
 		padding-bottom: 72px;
 	}
+	body.portfolio .hero-chat-wrap {
+		padding-bottom: 28px;
+	}
 	body.portfolio .section.works .content,
 	body.about .section > .content {
 		width: min(1100px, calc(100% - 100px));
@@ -1586,6 +1596,9 @@ body.portfolio .project-archive {
 	body.about {
 		--portfolio-hero-gap: 88px;
 		--portfolio-page-end: 112px;
+	}
+	body.portfolio {
+		--portfolio-hero-gap: 48px;
 	}
 	body.portfolio .section.works {
 		padding-left: 0;

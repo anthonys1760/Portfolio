@@ -624,8 +624,7 @@ body.home .db-ghost {
 	border: 0;
 	border-radius: 0;
 }
-.db-spot .oss,
-.case-row#drawbridge .oss {
+.db-spot .oss {
 	position: absolute;
 	left: 10px;
 	top: 10px;
@@ -677,25 +676,6 @@ body.home .db-ghost {
 	background: #4bffa5;
 	margin-right: 8px;
 	vertical-align: 1px;
-}
-
-body.portfolio .case-row#drawbridge .case-media {
-	position: relative;
-	aspect-ratio: 16 / 10;
-	overflow: hidden;
-	border-radius: 16px;
-}
-body.portfolio .case-row#drawbridge .case-media img {
-	aspect-ratio: auto;
-	object-fit: cover;
-	position: absolute;
-	left: 7%;
-	top: 15%;
-	width: 86%;
-	height: auto;
-	border-radius: 12px 12px 0 0;
-	border: 1px solid rgba(255, 255, 255, 0.14);
-	border-bottom: 0;
 }
 
 @media (max-width: 1023px) {
