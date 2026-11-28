@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-	<link rel="preload" as="image" href="/blog/images/person-approval-before-write-or-send.webp" fetchpriority="high">
+	<link rel="preload" as="image" href="/blog/images/put-a-gateway-in-front-of-mcp-tools.webp" fetchpriority="high">
 	<link rel="stylesheet" href="/css/basic.css" />
 	<link rel="stylesheet" href="/css/layout.css" />
 	<link rel="stylesheet" href="/css/animate.css" />
@@ -106,6 +106,7 @@
 			flex-direction: column;
 			cursor: pointer;
 		}
+		.blog-card[hidden] { display: none !important; }
 		.blog-card:hover {
 			transform: translateY(-5px);
 			border-color: rgba(75,255,165,0.35);
@@ -302,8 +303,24 @@
 			<section class="blog-grid-section" style="position:relative;z-index:2;">
 				<div id="blog-grid" class="blog-grid">
 					<!-- BLOG_POSTS:START -->
+				<a class="blog-card" href="/blog/posts/put-a-gateway-in-front-of-mcp-tools.html">
+					<img class="blog-card-img" src="/blog/images/put-a-gateway-in-front-of-mcp-tools.webp" alt="Drawbridge GitHub Pages landing: an MCP gateway that treats every tool result as untrusted, with How it works cards for gateway, policy, approvals, and audit chain" width="1600" height="1000" fetchpriority="high">
+					<div class="blog-card-body">
+						<div class="blog-card-meta">
+							<span class="blog-card-category">AI</span>
+							<span class="blog-card-read">6 min read</span>
+						</div>
+						<h2 class="blog-card-title">Put a Gateway in Front of MCP Tools</h2>
+						<div class="blog-card-tags"><span class="blog-card-tag">llm</span><span class="blog-card-tag">mcp</span><span class="blog-card-tag">appsec</span></div>
+						<p class="blog-card-excerpt">Drawbridge sits between an agent and its MCP tools. It checks each call, holds a send until a person decides, and writes a hash-chained audit log.</p>
+						<div class="blog-card-footer">
+							<time class="blog-card-date" datetime="2026-11-30">November 30, 2026</time>
+							<span class="blog-card-arrow">Read more<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+						</div>
+					</div>
+				</a>
 				<a class="blog-card" href="/blog/posts/person-approval-before-write-or-send.html">
-					<img class="blog-card-img" src="/blog/images/person-approval-before-write-or-send.webp" alt="Hands pressing a wax seal onto a white envelope before it goes out" width="1600" height="1068" fetchpriority="high">
+					<img class="blog-card-img" src="/blog/images/person-approval-before-write-or-send.webp" alt="Hands pressing a wax seal onto a white envelope before it goes out" width="1600" height="1068" loading="lazy" decoding="async">
 					<div class="blog-card-body">
 						<div class="blog-card-meta">
 							<span class="blog-card-category">AI</span>
@@ -838,9 +855,24 @@
 				</a>`;
 			}
 
+			function todayET() {
+				return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+			}
+
+			function hideFutureCards() {
+				const today = todayET();
+				grid.querySelectorAll('.blog-card').forEach(function (card) {
+					const published = card.querySelector('time') && card.querySelector('time').getAttribute('datetime');
+					if (published && published > today) card.hidden = true;
+				});
+			}
+
 			// The server-rendered list is the page. This only fills the grid
 			// when that list is missing, so a crawler and a browser see the same posts.
-			if (grid.querySelector('.blog-card')) return;
+			if (grid.querySelector('.blog-card')) {
+				hideFutureCards();
+				return;
+			}
 
 			let posts = [];
 			try {
@@ -852,6 +884,15 @@
 				return;
 			}
 
+			if (!posts.length) {
+				grid.innerHTML = empty;
+				return;
+			}
+
+			const today = todayET();
+			posts = posts.filter(function (post) {
+				return !post.dateISO || post.dateISO <= today;
+			});
 			if (!posts.length) {
 				grid.innerHTML = empty;
 				return;

@@ -29,6 +29,9 @@
  * `node scripts/preview-topics.mjs` prints the next picks without calling
  * the model or writing files. The page template appends a short hire-me
  * call to action that links to /contact.html#contact-form.
+ *
+ * The date is UTC today. If posts.json or an open pull request into gh-pages
+ * already has that dateISO, the run exits 0 without drafting a second post.
  */
 
 import { execFile } from 'child_process'
@@ -1450,6 +1453,7 @@ async function loadOpenBlogSignals() {
       topicKeys: [],
       formats: [],
       titles: [],
+      dateISOs: [],
     }
     if (signal.title) signal.titles.push(signal.title)
     for (const file of blogFiles) {
@@ -1473,6 +1477,8 @@ async function loadOpenBlogSignals() {
         if (title) signal.titles.push(title[1])
         const format = line.match(/"format"\s*:\s*"([^"]+)"/)
         if (format) signal.formats.push(format[1])
+        const dateISO = line.match(/"dateISO"\s*:\s*"(\d{4}-\d{2}-\d{2})"/)
+        if (dateISO) signal.dateISOs.push(dateISO[1])
       }
     } catch (err) {
       const detail = (err.stderr || err.message || '').trim()
@@ -1485,12 +1491,14 @@ async function loadOpenBlogSignals() {
     signal.topicKeys = unique(signal.topicKeys)
     signal.formats = unique(signal.formats)
     signal.titles = unique(signal.titles)
+    signal.dateISOs = unique(signal.dateISOs)
     signals.push(signal)
   }
   return signals
 }
 
 function absorbMarkers(body, signal) {
+  if (!Array.isArray(signal.dateISOs)) signal.dateISOs = []
   const topicKey = body.match(/topicKey:\s*([a-z0-9-]+)/i)
   if (topicKey) signal.topicKeys.push(topicKey[1])
   for (const match of body.matchAll(/format:\s*([a-z0-9-]+)/gi)) {
@@ -1499,6 +1507,8 @@ function absorbMarkers(body, signal) {
   }
   const slug = body.match(/slug:\s*([a-z0-9-]+)/i)
   if (slug) signal.slugs.push(slug[1])
+  const dateISO = body.match(/\bDate:\s*(\d{4}-\d{2}-\d{2})/i)
+  if (dateISO) signal.dateISOs.push(dateISO[1])
   const title = body.match(/title:\s*(.+)/i)
   if (title) {
     const cleaned = title[1].trim().replace(/^["']|["']$/g, '')
@@ -1619,6 +1629,20 @@ function pickFormat(posts, openPrs) {
 function pickOpening(posts, openPrs) {
   const index = (posts.length + openPrs.length) % OPENINGS.length
   return OPENINGS[index]
+}
+
+function filledSlotReason(dateISO, posts, openPrs) {
+  for (const post of posts) {
+    if (post.dateISO === dateISO) {
+      return `published post ${post.slug || post.title || dateISO}`
+    }
+  }
+  for (const pr of openPrs) {
+    if ((pr.dateISOs || []).includes(dateISO)) {
+      return `open pull request #${pr.number}`
+    }
+  }
+  return ''
 }
 
 function failTopicsExhausted(skipped) {
@@ -2966,14 +2990,23 @@ function writeRunFile(post, topic, format, opening) {
 }
 
 async function main() {
-  requireApiKey()
-  mkdirSync(POSTS_DIR, { recursive: true })
-  mkdirSync(path.dirname(POSTS_JSON), { recursive: true })
-
   const posts = loadExistingPosts()
   const stubs = loadRetiredStubs()
   const openPrs = await loadOpenBlogSignals()
   console.log(`[Blog] ${posts.length} existing posts, ${stubs.length} retired stubs, ${openPrs.length} open blog PRs`)
+
+  const dateISO = today()
+  const filledBy = filledSlotReason(dateISO, posts, openPrs)
+  if (filledBy) {
+    const message = `Today's slot (${dateISO}) is already filled (${filledBy}). Not drafting a second post for that day.`
+    console.log(`[Blog] ${message}`)
+    writeSummary(`## Weekly blog draft skipped\n\n${message}\n`)
+    return
+  }
+
+  requireApiKey()
+  mkdirSync(POSTS_DIR, { recursive: true })
+  mkdirSync(path.dirname(POSTS_JSON), { recursive: true })
   if (DRY_RUN) console.log(`[Blog] DRY_RUN: fixture only, no xAI call, model would be ${MODEL}`)
   else console.log(`[Blog] model: ${MODEL}`)
 
@@ -2996,7 +3029,6 @@ async function main() {
   console.log(`[Blog] format: ${format.label} (${format.key})`)
   console.log(`[Blog] opening: ${opening.key}`)
 
-  const dateISO = today()
   const corpus = buildCorpus(posts, stubs, openPrs)
   const pendingImageIds = await pendingDraftImageIds()
   corpus.usedImageKeys = usedImageIds(posts, pendingImageIds)

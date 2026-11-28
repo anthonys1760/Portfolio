@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <!-- Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function loadGoogleTagManager() {
+      if (window.__gtmLoaded) return;
+      window.__gtmLoaded = true;
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-52FVS76');
+    }
+    window.addEventListener('load', loadGoogleTagManager, { once: true });
+  </script>
+  <!-- End Google Tag Manager -->
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Drawbridge sits between an agent and its MCP tools. It checks each call, holds a send until a person decides, and writes a hash-chained audit log.">
+  <meta name="keywords" content="MCP gateway, Drawbridge, agent security, tool policy, approvals, audit log, Model Context Protocol">
+  <meta name="author" content="Anthony Smith">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anthonysdigital.net/blog/posts/put-a-gateway-in-front-of-mcp-tools.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://anthonysdigital.net/blog/posts/put-a-gateway-in-front-of-mcp-tools.html">
+  <meta property="og:title" content="Put a Gateway in Front of MCP Tools — Anthony Smith">
+  <meta property="og:description" content="Drawbridge sits between an agent and its MCP tools. It checks each call, holds a send until a person decides, and writes a hash-chained audit log.">
+  <meta property="og:image" content="https://anthonysdigital.net/blog/images/put-a-gateway-in-front-of-mcp-tools.webp">
+  <meta property="og:site_name" content="Anthony Smith — Senior Software Engineer">
+  <meta property="article:published_time" content="2026-11-30">
+  <meta property="article:author" content="Anthony Smith">
+  <meta property="article:section" content="AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@anthonys1760">
+  <meta name="twitter:title" content="Put a Gateway in Front of MCP Tools — Anthony Smith">
+  <meta name="twitter:description" content="Drawbridge sits between an agent and its MCP tools. It checks each call, holds a send until a person decides, and writes a hash-chained audit log.">
+  <meta name="twitter:image" content="https://anthonysdigital.net/blog/images/put-a-gateway-in-front-of-mcp-tools.webp">
+
+  <title>Put a Gateway in Front of MCP Tools — Anthony Smith</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/blog/images/put-a-gateway-in-front-of-mcp-tools.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/css/basic.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/animate.css">
+  <link rel="stylesheet" href="/css/fontawesome.css">
+  <link rel="stylesheet" href="/css/brands.css">
+  <link rel="stylesheet" href="/css/solid.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
+  <link rel="stylesheet" href="/css/hero-theme.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#4bffa5">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://anthonysdigital.net/blog/posts/put-a-gateway-in-front-of-mcp-tools.html"
+    },
+    "headline": "Put a Gateway in Front of MCP Tools",
+    "description": "Drawbridge sits between an agent and its MCP tools. It checks each call, holds a send until a person decides, and writes a hash-chained audit log.",
+    "keywords": "MCP gateway, Drawbridge, agent security, tool policy, approvals, audit log, Model Context Protocol",
+    "articleSection": "AI",
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://anthonysdigital.net/blog/images/put-a-gateway-in-front-of-mcp-tools.webp"
+    },
+    "datePublished": "2026-11-30",
+    "dateModified": "2026-11-30",
+    "author": {
+      "@id": "https://anthonysdigital.net/#person"
+    },
+    "publisher": {
+      "@id": "https://anthonysdigital.net/#person"
+    },
+    "url": "https://anthonysdigital.net/blog/posts/put-a-gateway-in-front-of-mcp-tools.html",
+    "isPartOf": {
+      "@type": "Blog",
+      "name": "Anthony Smith — Field Notes",
+      "url": "https://anthonysdigital.net/blog/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anthonysdigital.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Field Notes",
+      "item": "https://anthonysdigital.net/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Put a Gateway in Front of MCP Tools",
+      "item": "https://anthonysdigital.net/blog/posts/put-a-gateway-in-front-of-mcp-tools.html"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .post-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 150px 24px 100px;
+    }
+    .post-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      margin-bottom: 40px;
+      transition: color 0.2s;
+    }
+    .post-back:hover { color: #4bffa5; }
+    .post-header { margin-bottom: 40px; }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .post-category {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4bffa5;
+      background: rgba(75,255,165,0.1);
+      border: 1px solid rgba(75,255,165,0.25);
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+    .post-read, .post-date {
+      font-size: 12px;
+      color: rgba(255,255,255,0.62);
+    }
+    .post-title {
+      font-size: clamp(30px, 4vw, 40px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin: 0 0 20px;
+    }
+    .post-hero-img {
+      width: 100%;
+      height: auto;
+      background: #111;
+      border-radius: 12px;
+      margin-bottom: 48px;
+      max-height: 420px;
+      object-fit: cover;
+    }
+    .post-byline {
+      margin: -4px 0 18px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .post-byline time { color: rgba(255,255,255,0.62); }
+    .post-tldr {
+      margin: 0 0 28px;
+      padding: 12px 16px;
+      border-left: 3px solid #4bffa5;
+      background: rgba(75,255,165,0.07);
+      border-radius: 0 8px 8px 0;
+      color: rgba(255,255,255,0.86);
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+    .post-author,
+    .post-cta {
+      margin-top: 48px;
+      padding: 18px 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+    }
+    .post-author p,
+    .post-cta p {
+      margin: 0;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+    .post-author a,
+    .post-cta a { color: #4bffa5; text-decoration: none; }
+    .post-author a:hover,
+    .post-cta a:hover { text-decoration: underline; }
+    .post-body h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 40px 0 14px;
+    }
+    .post-body p {
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+    .post-body ul, .post-body ol {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      padding-left: 20px;
+      margin-bottom: 18px;
+    }
+    .post-body li { margin-bottom: 6px; }
+    .post-body ol li { padding-left: 4px; }
+    .post-body ol li::marker { color: #4bffa5; font-weight: 600; }
+    .post-body pre {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 20px 22px;
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre;
+      box-sizing: border-box;
+      margin: 24px 0;
+    }
+    .post-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.875rem;
+      color: #4bffa5;
+    }
+    .post-body pre code {
+      display: block;
+      white-space: pre;
+      overflow-wrap: normal;
+      word-wrap: normal;
+      color: #e6edf3;
+      background: transparent;
+    }
+    .post-body p code, .post-body li code {
+      background: rgba(75,255,165,0.08);
+      border: 1px solid rgba(75,255,165,0.15);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.875em;
+    }
+    .post-callout {
+      background: rgba(75,255,165,0.07);
+      border-left: 3px solid #4bffa5;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .post-figure {
+      margin: 32px 0;
+    }
+    .post-figure a { display: block; }
+    .post-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #14111f;
+    }
+    .post-figure figcaption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.62);
+      text-align: center;
+    }
+    .post-footer-nav {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    .post-footer-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #4bffa5;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .post-footer-nav a:hover { opacity: 0.75; }
+    @media (max-width: 600px) {
+      .post-title { font-size: clamp(30px, 4vw, 40px); }
+      .post-wrap { padding: 130px 18px 80px; }
+      .post-body pre { padding: 12px; }
+      .post-body pre code { font-size: 13px; }
+    }
+  </style>
+<link rel="stylesheet" href="/css/review-fixes.css?v=20261128a">
+</head>
+
+<body class="hero-themed">
+  <a class="skip" href="#main">Skip to content</a>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52FVS76" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="centrize full-width">
+      <div class="vertical-center">
+        <div class="spinner">
+          <div class="double-bounce1"></div>
+          <div class="double-bounce2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-page background (outside container to avoid clipping) -->
+  <div style="position:fixed;inset:0;z-index:0;pointer-events:none;">
+    <div class="hero-gradient-bg"></div>
+  </div>
+
+  <div class="container" style="position:relative;z-index:1;min-height:100vh;background:transparent;">
+    <div class="cursor-follower"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="head-top">
+        <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+        <div class="logo hover-masks-logo">
+          <a href="/index.html">
+            <span class="mask-lnk">Anthony <strong>Smith</strong></span>
+          </a>
+        </div>
+        <div class="top-menu hover-masks">
+          <div class="top-menu-nav">
+            <div class="menu-topmenu-container">
+              <ul class="menu">
+                <li class="menu-item"><a href="/index.html">Home</a></li>
+                <li class="menu-item"><a href="/about.html">About</a></li>
+                <li class="menu-item"><a href="/portfolio.html">Portfolio</a></li>
+                <li class="menu-item current-menu-item"><a href="/blog/" aria-current="page">Field Notes</a></li>
+                <li class="menu-item"><a href="/contact.html">Contact</a></li>
+              </ul>
+            </div>
+            <div class="top-menu-social" aria-label="Social links">
+              <a class="top-menu-social-link" href="https://github.com/anthonys1760?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub">
+                <span class="icon fab fa-github"></span><span class="label">GitHub</span>
+              </a>
+              <a class="top-menu-social-link" href="mailto:anthony.smith1760@gmail.com" aria-label="Email">
+                <span class="icon fas fa-envelope"></span><span class="label">Email</span>
+              </a>
+              <a class="top-menu-social-link" href="https://www.linkedin.com/in/anthony-smith-b1085389" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <span class="icon fab fa-linkedin"></span><span class="label">LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrapper" id="main">
+
+      <!-- Post Content -->
+      <article class="post-wrap">
+
+        <a href="/blog/" class="post-back">&larr; All posts</a>
+
+        <header class="post-header">
+          <div class="post-meta">
+            <span class="post-category">AI</span>
+            <span class="post-read">6 min read</span>
+          </div>
+          <h1 class="post-title">Put a Gateway in Front of MCP Tools</h1>
+          <p class="post-byline">By Anthony Smith · <time datetime="2026-11-30">November 30, 2026</time></p>
+          <p class="post-tldr"><strong>TL;DR:</strong> Drawbridge sits between an agent and its MCP tools.</p>
+        </header>
+
+        <img class="post-hero-img" src="/blog/images/put-a-gateway-in-front-of-mcp-tools.webp" alt="Drawbridge GitHub Pages landing: an MCP gateway that treats every tool result as untrusted, with How it works cards for gateway, policy, approvals, and audit chain" width="1600" height="1000" fetchpriority="high">
+
+        <div class="post-body">
+          <p><code>mail__send</code> is the call I do not want an agent to fire because a note told it to. The note is data. The send is a side effect. Those two should not share a trust boundary.</p>
+
+<p>I built <a href="https://github.com/anthonys1760/drawbridge">Drawbridge</a> so they do not. The agent connects to it over stdio. Drawbridge connects to the upstream MCP servers I list. The client sees one namespaced catalog: <code>notes__read</code>, <code>mail__send</code>. A call Drawbridge has not allowed is not forwarded.</p>
+
+<p>Drawbridge is an open-source MCP security gateway, Apache-2.0, written in TypeScript. The repo is public. The <a href="https://anthonys1760.github.io/drawbridge">GitHub Pages site</a> is the v0.2 landing and audit replay that is on main.</p>
+
+<figure class="post-figure"><a href="/blog/images/put-a-gateway-in-front-of-mcp-tools-fig1.svg"><img src="/blog/images/put-a-gateway-in-front-of-mcp-tools-fig1.svg" alt="Sequence diagram. An agent sends tools/call notes__read to Drawbridge. Drawbridge wraps the result and taints the session, then forwards the read to the MCP servers. The agent then sends tools/call mail__send. Drawbridge holds that call for a person and does not forward it." width="1000" height="616" loading="lazy" decoding="async"></a><figcaption>Illustration: the agent talks only to Drawbridge. Upstream MCP servers never see a call the gateway has not allowed.</figcaption></figure>
+
+<h2>Policy before the forward</h2>
+
+<p>I do not want the model to be the policy engine. Drawbridge loads <code>drawbridge.yaml</code>, checks it with Zod, and refuses to start if the file is invalid. Rules are first-match-wins, in file order. <code>defaults.action</code> is deny when that section is omitted.</p>
+
+<p>For <code>tools/call</code> the order is: split <code>upstream__tool</code>, run <code>PolicyEngine.preCall</code>, append an intent record and fsync it, then forward. If that write fails, the call is denied and nothing is forwarded. After the upstream returns, <code>postResult</code> runs and an outcome record is appended with a <code>resultHash</code>. If that write fails, the client gets an error and not the payload.</p>
+
+<p>A tool result from an untrusted upstream taints the session, and so does a scanner hit. The demo scanner runs in wrap mode: a hit string comes back between <code>&lt;&lt;untrusted&gt;&gt;</code> and <code>&lt;&lt;end untrusted&gt;&gt;</code>, and the session is marked tainted.</p>
+
+<p>The snippet below is from the example config in the repo. <code>mail__send</code> is allow. The flow is what holds it once the session is tainted.</p>
+
+<pre><code class="language-yaml">defaults:
+  action: deny
+
+rules:
+  - tool: notes__read
+    action: allow
+  - tool: mail__send
+    action: allow
+
+flows:
+  - name: no-send-after-untrusted-content
+    when:
+      sessionTainted: true
+    tools: [mail__send, "*__http_post", "*__create_issue"]
+    action: approve
+    reason: Untrusted content entered this session</code></pre>
+
+<p>A flow can only tighten a decision: deny over approve over allow. Listing tools is always allowed and audited. Tool rules do not gate <code>tools/list</code>.</p>
+
+<h2>A person for the send</h2>
+
+<p>Approvals are once-only. A person approves or denies that one call from elicitation (when the client supports it and the tool is not high-risk), <code>drawbridge approvals</code>, or the local dashboard. High-risk outbound tools (<code>*__send</code>, <code>*__http_post</code>, <code>*__create_issue</code>) skip in-client elicitation and wait on the dashboard or the CLI. A timeout writes <code>timeout</code>. The next identical send asks again.</p>
+
+<p>I ran the three-command demo from a checkout: <code>pnpm install</code>, <code>pnpm build</code>, <code>pnpm demo</code>. <code>notes__read</code> of <code>q4-notes</code> came back wrapped. <code>q4-roadmap</code> was an ordinary note. <code>mail__send</code> did not go out. The dashboard showed the flow rule, the session taint, and the recipient masked.</p>
+
+<figure class="post-figure"><a href="/blog/images/put-a-gateway-in-front-of-mcp-tools-fig2.webp"><img src="/blog/images/put-a-gateway-in-front-of-mcp-tools-fig2.webp" alt="Drawbridge local dashboard holding mail__send for a person. The session is tainted, the recipient is masked as q•••@outside-sample.example, and Deny and Approve once are shown." width="1400" height="876" loading="lazy" decoding="async"></a><figcaption>Illustration: a live demo run. Untrusted content entered the session, so mail__send waits on 127.0.0.1. The per-run dashboard token is not in the frame.</figcaption></figure>
+
+<p>Deny is the safe default on that screen. The agent gets a tool error for this call. Approving once would have forwarded this send; the next one would wait again.</p>
+
+<p>There is also a kill switch. <code>drawbridge pause</code> writes <code>drawbridge-pause.json</code> next to the audit log, then tells the running gateway to deny every new tool call. If it cannot reach that gateway, it exits nonzero and does not report success. The gateway re-reads the file before every call, so a pause written during startup still denies the next one.</p>
+
+<h2>A log you can show later</h2>
+
+<p>Each audit line is <code>hash = sha256(prevHash + canonicalJson)</code>. The first <code>prevHash</code> is 64 zero characters. <code>audit verify</code> exits 0 when every line's hash matches its contents and its <code>prevHash</code> matches the previous line. It exits 1 after a rewrite, a reorder, or a line deleted from the middle of the chain.</p>
+
+<p>Email local parts in stored arguments keep the domain: the demo recipient is stored as <code>q•••@outside-sample.example</code>. Secret-shaped keys, Bearer tokens, and <code>sk-</code> tokens are stored as <code>[REDACTED]</code>.</p>
+
+<p>The same check runs in the browser at <a href="https://anthonys1760.github.io/drawbridge/replay/">site/replay/</a>. That page is a static replay of a sample log. It does not call the network.</p>
+
+<figure class="post-figure"><a href="/blog/images/put-a-gateway-in-front-of-mcp-tools-fig3.webp"><img src="/blog/images/put-a-gateway-in-front-of-mcp-tools-fig3.webp" alt="Drawbridge audit replay on GitHub Pages. The sample log verifies a hash chain of ten events. Entry 9 is mail__send held for a person by flow:no-send-after-untrusted-content, with a masked sample recipient." width="1400" height="876" loading="lazy" decoding="async"></a><figcaption>Illustration: the public replay of the sample demo log. The chain is marked verified. The held send is the same flow rule as the live dashboard.</figcaption></figure>
+
+<p>The repo records eight scripted sessions against the demo upstreams, including wrap-then-hold on an injected send, a pin mismatch after a changed description, credential stripping, and a pause that denies the next call. That scorecard is the project's own recorded run. It is not a claim about production traffic.</p>
+
+<h2>What I am not claiming</h2>
+
+<p>Drawbridge does not aggregate resources, prompts, or completions. <code>tools/list</code> is a single page. The local dashboard binds to <code>127.0.0.1</code> with a random per-run token. <code>scanner.classifier</code> other than <code>off</code> refuses startup; only the heuristics run. This commit on main is not a release tag. The <a href="https://github.com/anthonys1760/drawbridge/blob/main/docs/threat-model.md">threat model</a> names the attacks this version does and does not claim to stop.</p>
+
+<p>If you are wiring an agent to MCP servers, put a process you own between them. Clone <a href="https://github.com/anthonys1760/drawbridge">anthonys1760/drawbridge</a>, run <code>pnpm install</code>, <code>pnpm build</code>, and <code>pnpm demo</code>, or open the replay on the <a href="https://anthonys1760.github.io/drawbridge">Pages site</a>. A star on the repo helps other people find it.</p>
+
+<div class="post-callout">The agent proposes. Drawbridge checks, holds, and records. A person decides the send.</div>
+        </div>
+
+        <aside class="post-cta" aria-label="Get in touch">
+          <p><strong>Want to work together?</strong> I am open to full-time roles and to contract or freelance work. <a href="/contact.html#contact-form">Get in touch</a> about a role or a project.</p>
+        </aside>
+
+        <nav class="post-footer-nav">
+          <a href="/blog/">&larr; Back to all posts</a>
+        </nav>
+
+      </article>
+
+      <!-- Footer -->
+      <footer class="footer" style="position:relative;z-index:2;">
+        <div class="copy"></div>
+        <div class="soc-box">
+          <div class="follow-label">Follow Me</div>
+          <div class="soc">
+            <a target="_blank" rel="noopener" href="https://github.com/anthonys1760?tab=repositories" aria-label="GitHub">
+              <span class="icon fab fa-github"></span>
+            </a>
+            <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/anthony-smith-b1085389" aria-label="LinkedIn">
+              <span class="icon fab fa-linkedin"></span>
+            </a>
+          </div>
+        </div>
+        <div class="clear"></div>
+      </footer>
+
+      <div class="lines">
+        <div class="line-col"></div><div class="line-col"></div><div class="line-col"></div>
+        <div class="line-col"></div><div class="line-col"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/jquery.min.js"></script>
+  <script src="/js/highlight.min.js"></script>
+  <script src="/js/highlight-http.min.js"></script>
+  <script src="/js/highlight-blog.js"></script>
+  <script src="/js/scripts.js"></script>
+  <script src="/js/enhancements.js"></script>
+
+<script
+  src="https://callcatch-api-neon.vercel.app/widget.js"
+  data-client="portfolio"
+  data-api="https://callcatch-api-neon.vercel.app"
+  data-theme="dark"
+  data-color="#4bffa5"
+  data-accent-ink="#071a10"
+  data-launcher="circle"
+  data-name="Anthony Smith"
+  data-greeting="Hi — ask me about Anthony's work, his products, or whether he's open to a role."
+  data-note="Answers come from Anthony's approved information."
+  data-fallback="Sorry — I can't reach the assistant right now. Please try again in a moment."
+  defer
+></script>
+</body>
+</html>
