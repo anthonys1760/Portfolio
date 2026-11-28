@@ -420,14 +420,6 @@
         '<span class="octo-rig"><span class="octo-bob">' + OCTO_SVG + '</span></span>' +
       '</span>';
 
-    btn.addEventListener('mouseenter', function () {
-      var cf = document.querySelector('.cursor-follower');
-      if (cf) cf.classList.add('hide');
-    });
-    btn.addEventListener('mouseleave', function () {
-      var cf = document.querySelector('.cursor-follower');
-      if (cf) cf.classList.remove('hide');
-    });
     return true;
   }
 
