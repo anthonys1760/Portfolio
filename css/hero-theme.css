@@ -1400,12 +1400,12 @@ body.hero-themed .skills-group.featured .group-label {
 }
 
 /* ── Back-to-top button ───────────────────────────────────────────────────── */
-/* Right-aligned with the 44px Ask-me pill. 12px gap above the launcher.
+/* Centered on the 56px mint circle launcher. 12px gap above the launcher.
    Hidden while the chat panel is open so it cannot cover the CallCatch card. */
 #back-to-top {
 	position: fixed;
-	right: calc(24px + env(safe-area-inset-right, 0px));
-	bottom: calc(24px + 44px + 12px + env(safe-area-inset-bottom, 0px));
+	right: calc(24px + (56px - 36px) / 2 + env(safe-area-inset-right, 0px));
+	bottom: calc(24px + 56px + 12px + env(safe-area-inset-bottom, 0px));
 	z-index: 999;
 	width: 36px;
 	height: 36px;
@@ -1454,8 +1454,8 @@ body.hero-themed .skills-group.featured .group-label {
 		height: 32px;
 		font-size: 16px;
 		line-height: 30px;
-		right: calc(24px + env(safe-area-inset-right, 0px));
-		bottom: calc(24px + 44px + 12px + env(safe-area-inset-bottom, 0px));
+		right: calc(24px + (56px - 32px) / 2 + env(safe-area-inset-right, 0px));
+		bottom: calc(24px + 56px + 12px + env(safe-area-inset-bottom, 0px));
 	}
 }
 @media (prefers-reduced-motion: reduce) {
