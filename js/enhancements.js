@@ -175,11 +175,12 @@
 
 // ── CallCatch terminal-glyph launcher (Direction B) ──────────────────────────
 // Restyles the CallCatch circle button inside its open shadow root into a
-// 56px solid mint circle with a `>_` glyph. No bob, glow, hover float, or
-// status dot. Open: the same 56px circle becomes the close control (dark
-// fill, mint ring, mint X). The panel header still has the widget's 44px
-// close button. Below 600px the panel starts under the sticky header
-// (header height + 12px) with its bottom above this close-state circle.
+// 56px solid mint circle with a `>_` glyph. Closed resting state floats
+// gently on hover (translateY 0 ↔ -6px); open/close state stays still. No
+// glow, scale, or status dot. Open: the same 56px circle becomes the close
+// control (dark fill, mint ring, mint X). The panel header still has the
+// widget's 44px close button. Below 600px the panel starts under the sticky
+// header (header height + 12px) with its bottom above this close-state circle.
 (function () {
   if (!document.body) return;
 
@@ -196,6 +197,10 @@
 
   var CIRCLE_CSS = [
     '@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&display=swap");',
+    '@keyframes cc-launcher-float{',
+    '  0%,100%{transform:translateY(0);}',
+    '  50%{transform:translateY(-6px);}',
+    '}',
     '.wrap.circle{',
     '  right:calc(24px + env(safe-area-inset-right,0px));',
     '  bottom:calc(24px + env(safe-area-inset-bottom,0px));',
@@ -210,7 +215,8 @@
     '  box-shadow:0 8px 24px rgba(0,0,0,0.38);',
     '  display:inline-flex;align-items:center;justify-content:center;',
     '  position:relative;overflow:visible;flex-shrink:0;',
-    '  filter:none;transform:none;',
+    '  filter:none;transform:translateY(0);',
+    '  transition:transform 0.35s ease-in-out;',
     '}',
     '.status-dot,.bubble .status-dot,.cc-label{display:none !important;}',
     '.bubble.launcher-circle .ico-chat{',
@@ -226,18 +232,27 @@
     '  display:flex;align-items:center;justify-content:center;',
     '}',
     '.bubble.launcher-circle .ico-x svg{width:20px;height:20px;}',
-    '.bubble.launcher-circle:hover,',
-    '.bubble.launcher-circle:active{filter:none;transform:none;}',
+    '.bubble.launcher-circle:active{filter:none;}',
     '.bubble.launcher-circle:focus{outline:none;}',
     '.bubble.launcher-circle:hover,',
     '.bubble.launcher-circle:focus-visible{',
     '  outline:2px solid #4bffa5;outline-offset:3px;',
     '  box-shadow:0 8px 24px rgba(0,0,0,0.38),0 0 0 5px rgba(5,5,9,0.9);',
-    '  filter:none;transform:none;',
+    '  filter:none;',
+    '}',
+    /* Closed resting launcher only: gentle hover float. Layout box stays put
+       so #back-to-top (fixed to the resting slot) does not jump. */
+    '.bubble.launcher-circle:not(.is-open):hover{',
+    '  animation:cc-launcher-float 1.8s ease-in-out infinite;',
     '}',
     '.bubble.launcher-circle.is-open{',
     '  width:56px;height:56px;min-width:56px;min-height:56px;padding:0;',
     '  background:transparent;border:none;box-shadow:none;',
+    '  animation:none;transform:none;transition:none;',
+    '}',
+    '.bubble.launcher-circle.is-open:hover,',
+    '.bubble.launcher-circle.is-open:focus-visible{',
+    '  animation:none;transform:none;',
     '}',
     '.bubble.launcher-circle.is-open .ico-chat{display:none;}',
     '.bubble.launcher-circle.is-open .ico-x{',
@@ -281,6 +296,7 @@
     '@media (prefers-reduced-motion:reduce){',
     '  .bubble.launcher-circle,',
     '  .bubble.launcher-circle:hover,',
+    '  .bubble.launcher-circle:not(.is-open):hover,',
     '  .bubble.launcher-circle .ico,',
     '  .bubble.launcher-circle.is-open .ico{',
     '    animation:none !important;transition:none !important;transform:none !important;',
