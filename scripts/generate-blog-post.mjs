@@ -2428,14 +2428,14 @@ function buildPostHtml(post) {
 
   ${blogFontLinks()}
   <link rel="preload" as="image" href="${post.image}" fetchpriority="high">
-  <link rel="stylesheet" href="/css/basic.css">
+  <link rel="stylesheet" href="/css/basic.css?v=20261128h">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/animate.css">
   <link rel="stylesheet" href="/css/fontawesome.css">
   <link rel="stylesheet" href="/css/brands.css">
   <link rel="stylesheet" href="/css/solid.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
-  <link rel="stylesheet" href="/css/hero-theme.css">
+  <link rel="stylesheet" href="/css/hero-theme.css?v=20261128h">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -2661,7 +2661,7 @@ ${FIGURE_CSS}
       .post-body pre code { font-size: 13px; }
     }
   </style>
-<link rel="stylesheet" href="/css/review-fixes.css">
+<link rel="stylesheet" href="/css/review-fixes.css?v=20261128h">
 </head>
 
 <body class="hero-themed">
@@ -2686,7 +2686,6 @@ ${FIGURE_CSS}
   </div>
 
   <div class="container" style="position:relative;z-index:1;min-height:100vh;background:transparent;">
-    <div class="cursor-follower"></div>
 
     <!-- Header -->
     <header class="header">
@@ -2783,8 +2782,8 @@ ${FIGURE_CSS}
   <script src="/js/highlight.min.js"></script>
   <script src="/js/highlight-http.min.js"></script>
   <script src="/js/highlight-blog.js"></script>
-  <script src="/js/scripts.js"></script>
-  <script src="/js/enhancements.js"></script>
+  <script src="/js/scripts.js?v=20261128h"></script>
+  <script src="/js/enhancements.js?v=20261128h"></script>
 
 <script
   src="https://callcatch-api-neon.vercel.app/widget.js"
