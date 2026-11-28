@@ -173,19 +173,20 @@
   });
 })();
 
-// ── CallCatch Ask-me pill launcher (Direction C) ──────────────────────────────
+// ── CallCatch terminal-glyph launcher (Direction B) ──────────────────────────
 // Restyles the CallCatch circle button inside its open shadow root into a
-// 44px mint-bordered "Ask me" pill. No bob, glow, or hover float.
+// 56px solid mint circle with a `>_` glyph. No bob, glow, hover float, or
+// status dot. Open: the same 56px circle becomes the close control (dark
+// fill, mint ring, mint X). The panel header still has the widget's 44px
+// close button. Below 600px the panel starts under the sticky header
+// (header height + 12px) with its bottom above this close-state circle.
 (function () {
   if (!document.body) return;
 
-  var OCTO_HEAD_SVG =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true" focusable="false">' +
-      '<path d="M6.6 10.9c0-4.35 2.3-7.4 5.4-7.4s5.4 3.05 5.4 7.4c0 3.1-1.85 5.35-5.4 5.35s-5.4-2.25-5.4-5.35z" stroke="#4bffa5" stroke-width="2" stroke-linejoin="round"/>' +
-      '<circle cx="10.05" cy="10.15" r="1.2" fill="#4bffa5"/>' +
-      '<circle cx="13.95" cy="10.15" r="1.2" fill="#4bffa5"/>' +
-      '<path d="M9.15 16c-.7 1.85-2.25 3.05-3.85 3.05" stroke="#4bffa5" stroke-width="2" stroke-linecap="round"/>' +
-      '<path d="M14.85 16c.7 1.85 2.25 3.05 3.85 3.05" stroke="#4bffa5" stroke-width="2" stroke-linecap="round"/>' +
+  var TERMINAL_SVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true" focusable="false">' +
+      '<path d="M6.5 7.25 L12.25 12 L6.5 16.75" stroke="#050509" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M13.25 16.75 H19" stroke="#050509" stroke-width="2" stroke-linecap="round"/>' +
     '</svg>';
 
   var CLOSE_X_SVG =
@@ -193,7 +194,7 @@
       '<path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
     '</svg>';
 
-  var PILL_CSS = [
+  var CIRCLE_CSS = [
     '@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&display=swap");',
     '.wrap.circle{',
     '  right:calc(24px + env(safe-area-inset-right,0px));',
@@ -202,51 +203,47 @@
     '  align-items:flex-end;',
     '}',
     ':host{--cc-panel-top:72px;}',
-    '.wrap.circle .panel{max-height:calc(100vh - 116px - env(safe-area-inset-bottom,0px));}',
-    '.bubble.launcher-pill{',
-    '  height:44px;min-height:44px;min-width:44px;width:auto;',
-    '  padding:0 16px 0 11px;gap:8px;border-radius:999px;',
-    '  background:#0b0d10;color:#4bffa5;border:1px solid #4bffa5;',
-    '  box-shadow:0 8px 24px rgba(0,0,0,0.4);',
-    '  font-family:"Roboto Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;',
-    '  font-size:13px;font-weight:500;letter-spacing:0.02em;line-height:1;',
-    '  display:inline-flex;align-items:center;justify-content:flex-start;',
+    '.wrap.circle .panel{max-height:calc(100vh - 128px - env(safe-area-inset-bottom,0px));}',
+    '.bubble.launcher-circle{',
+    '  width:56px;height:56px;min-width:56px;min-height:56px;padding:0;gap:0;',
+    '  border-radius:50%;background:#4bffa5;color:#050509;border:none;',
+    '  box-shadow:0 8px 24px rgba(0,0,0,0.38);',
+    '  display:inline-flex;align-items:center;justify-content:center;',
     '  position:relative;overflow:visible;flex-shrink:0;',
     '  filter:none;transform:none;',
     '}',
-    '.bubble.launcher-pill .cc-label{',
-    '  color:#e9eee7;white-space:nowrap;pointer-events:none;',
-    '}',
-    '.status-dot,.bubble .status-dot{display:none !important;}',
-    '.bubble.launcher-pill .ico-chat{',
-    '  position:relative;inset:auto;width:22px;height:22px;flex-shrink:0;',
+    '.status-dot,.bubble .status-dot,.cc-label{display:none !important;}',
+    '.bubble.launcher-circle .ico-chat{',
+    '  position:relative;inset:auto;width:26px;height:26px;flex-shrink:0;',
     '  display:flex;align-items:center;justify-content:center;',
     '  opacity:1;transform:none;',
     '}',
-    '.bubble.launcher-pill .ico-chat svg{display:block;width:22px;height:22px;}',
-    '.bubble.launcher-pill .ico-x{',
-    '  position:absolute;inset:0;width:auto;height:auto;margin:0;',
+    '.bubble.launcher-circle .ico-chat svg{display:block;width:26px;height:26px;}',
+    '.bubble.launcher-circle .ico-x{',
+    '  position:absolute;inset:0;width:56px;height:56px;margin:0;',
     '  border-radius:50%;background:transparent;border:none;box-shadow:none;',
     '  color:#4bffa5;opacity:0;pointer-events:none;',
+    '  display:flex;align-items:center;justify-content:center;',
     '}',
-    '.bubble.launcher-pill .ico-x svg{width:20px;height:20px;}',
-    '.bubble.launcher-pill:hover,',
-    '.bubble.launcher-pill:active{filter:none;transform:none;}',
-    '.bubble.launcher-pill:focus{outline:none;}',
-    '.bubble.launcher-pill:hover,',
-    '.bubble.launcher-pill:focus-visible{',
+    '.bubble.launcher-circle .ico-x svg{width:20px;height:20px;}',
+    '.bubble.launcher-circle:hover,',
+    '.bubble.launcher-circle:active{filter:none;transform:none;}',
+    '.bubble.launcher-circle:focus{outline:none;}',
+    '.bubble.launcher-circle:hover,',
+    '.bubble.launcher-circle:focus-visible{',
     '  outline:2px solid #4bffa5;outline-offset:3px;',
-    '  box-shadow:0 8px 24px rgba(0,0,0,0.4),0 0 0 5px rgba(5,5,9,0.9);',
+    '  box-shadow:0 8px 24px rgba(0,0,0,0.38),0 0 0 5px rgba(5,5,9,0.9);',
     '  filter:none;transform:none;',
     '}',
-    '.bubble.launcher-pill.is-open{',
-    '  width:44px;height:44px;min-width:44px;padding:0;gap:0;',
-    '  border-radius:50%;background:#0b0d10;border:1px solid #4bffa5;',
-    '  justify-content:center;',
+    '.bubble.launcher-circle.is-open{',
+    '  width:56px;height:56px;min-width:56px;min-height:56px;padding:0;',
+    '  background:transparent;border:none;box-shadow:none;',
     '}',
-    '.bubble.launcher-pill.is-open .ico-chat,',
-    '.bubble.launcher-pill.is-open .cc-label{display:none;}',
-    '.bubble.launcher-pill.is-open .ico-x{',
+    '.bubble.launcher-circle.is-open .ico-chat{display:none;}',
+    '.bubble.launcher-circle.is-open .ico-x{',
+    '  width:56px;height:56px;border-radius:50%;',
+    '  background:#0b0d10;color:#4bffa5;border:1.5px solid #4bffa5;',
+    '  box-shadow:0 8px 24px rgba(0,0,0,0.38);',
     '  opacity:1;transform:none;pointer-events:none;',
     '}',
     '.panel{',
@@ -272,24 +269,20 @@
     '    bottom:calc(24px + env(safe-area-inset-bottom,0px));',
     '    align-items:stretch;',
     '  }',
-    '  .bubble.launcher-pill{align-self:flex-end;}',
+    '  .bubble.launcher-circle{align-self:flex-end;}',
     '  .wrap.circle .panel{',
     '    width:100%;',
-    '    height:calc(100dvh - var(--cc-panel-top,72px) - 78px - env(safe-area-inset-bottom,0px));',
-    '    max-height:calc(100dvh - var(--cc-panel-top,72px) - 78px - env(safe-area-inset-bottom,0px));',
+    '    height:calc(100dvh - var(--cc-panel-top,72px) - 92px - env(safe-area-inset-bottom,0px));',
+    '    max-height:calc(100dvh - var(--cc-panel-top,72px) - 92px - env(safe-area-inset-bottom,0px));',
     '    min-height:0;',
     '  }',
     '  .wrap.circle .panel .log{min-height:0;overflow-y:auto;}',
     '}',
     '@media (prefers-reduced-motion:reduce){',
     '  .bubble.launcher-circle,',
-    '  .bubble.launcher-pill,',
     '  .bubble.launcher-circle:hover,',
-    '  .bubble.launcher-pill:hover,',
     '  .bubble.launcher-circle .ico,',
-    '  .bubble.launcher-circle.is-open .ico,',
-    '  .bubble.launcher-pill .ico,',
-    '  .bubble.launcher-pill.is-open .ico{',
+    '  .bubble.launcher-circle.is-open .ico{',
     '    animation:none !important;transition:none !important;transform:none !important;',
     '  }',
     '}'
@@ -346,20 +339,16 @@
     loadMono();
 
     var style = document.createElement('style');
-    style.setAttribute('data-portfolio-launcher', 'pill');
-    style.textContent = PILL_CSS;
+    style.setAttribute('data-portfolio-launcher', 'circle');
+    style.textContent = CIRCLE_CSS;
     root.appendChild(style);
 
-    btn.classList.add('launcher-pill');
-    icoChat.innerHTML = OCTO_HEAD_SVG;
+    btn.classList.remove('launcher-pill');
+    btn.classList.add('launcher-circle');
+    icoChat.innerHTML = TERMINAL_SVG;
 
-    if (!btn.querySelector('.cc-label')) {
-      var label = document.createElement('span');
-      label.className = 'cc-label';
-      label.setAttribute('aria-hidden', 'true');
-      label.textContent = 'Ask me';
-      icoChat.insertAdjacentElement('afterend', label);
-    }
+    var leftoverLabel = btn.querySelector('.cc-label');
+    if (leftoverLabel && leftoverLabel.parentNode) leftoverLabel.parentNode.removeChild(leftoverLabel);
 
     hideStatusDots(root);
     if (icoX) icoX.innerHTML = CLOSE_X_SVG;
@@ -368,6 +357,22 @@
     applyPanelTop(host);
     var ariaMo = new MutationObserver(function () { syncAria(btn); });
     ariaMo.observe(btn, { attributes: true, attributeFilter: ['aria-label', 'aria-expanded', 'class'] });
+
+    var panel = root.querySelector('#cc-panel, .panel');
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var open = (panel && panel.classList.contains('open')) ||
+        btn.classList.contains('is-open') ||
+        btn.getAttribute('aria-expanded') === 'true';
+      if (!open) return;
+      requestAnimationFrame(function () {
+        var stillOpen = (panel && panel.classList.contains('open')) ||
+          btn.classList.contains('is-open') ||
+          btn.getAttribute('aria-expanded') === 'true';
+        if (stillOpen) btn.click();
+        btn.focus();
+      });
+    });
 
     window.addEventListener('resize', function () { applyPanelTop(host); }, { passive: true });
     if (typeof ResizeObserver === 'function') {
