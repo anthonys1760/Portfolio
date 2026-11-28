@@ -1400,15 +1400,12 @@ body.hero-themed .skills-group.featured .group-label {
 }
 
 /* ── Back-to-top button ───────────────────────────────────────────────────── */
-/* Stacked directly above the CallCatch octopus, centered on the same axis.
-   Desktop octopus is 62x68 at right 16px / bottom 14px; this 36px control
-   is inset by (62-36)/2 so its midpoint matches the mascot. Gap is 14px
-   above the launcher (enough room for the hover float). Safe-area insets
-   stay in the same calc as the widget wrap. */
+/* Right-aligned with the 44px Ask-me pill. 12px gap above the launcher.
+   Hidden while the chat panel is open so it cannot cover the CallCatch card. */
 #back-to-top {
 	position: fixed;
-	right: calc(16px + (62px - 36px) / 2 + env(safe-area-inset-right, 0px));
-	bottom: calc(14px + 68px + 14px + env(safe-area-inset-bottom, 0px));
+	right: calc(24px + env(safe-area-inset-right, 0px));
+	bottom: calc(24px + 44px + 12px + env(safe-area-inset-bottom, 0px));
 	z-index: 999;
 	width: 36px;
 	height: 36px;
@@ -1452,14 +1449,13 @@ body.hero-themed .skills-group.featured .group-label {
 	outline-offset: 3px;
 }
 @media (max-width: 480px) {
-	/* Mobile octopus is 56x62 at right 12px / bottom 12px; 32px control, 12px gap. */
 	#back-to-top {
 		width: 32px;
 		height: 32px;
 		font-size: 16px;
 		line-height: 30px;
-		right: calc(12px + (56px - 32px) / 2 + env(safe-area-inset-right, 0px));
-		bottom: calc(12px + 62px + 12px + env(safe-area-inset-bottom, 0px));
+		right: calc(24px + env(safe-area-inset-right, 0px));
+		bottom: calc(24px + 44px + 12px + env(safe-area-inset-bottom, 0px));
 	}
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1469,6 +1465,15 @@ body.hero-themed .skills-group.featured .group-label {
 	#back-to-top.chat-open.visible {
 		transition: none;
 		transform: none;
+	}
+}
+
+/* Connect rail: raise only .soc-box so LinkedIn sits 16px above back-to-top
+   (24 + 56 + 12 + 36 + 16 = 144px viewport → 94px above the 50px footer).
+   Inner pages at 1200px+ only; homepage has no rail. */
+@media (min-width: 1200px) {
+	body:not(.home) .footer .soc-box {
+		bottom: 94px;
 	}
 }
 
@@ -1511,6 +1516,14 @@ body.hero-themed:not(.home) .footer-links {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 4px 14px;
+}
+/* .copy is a 1px-tall fixed strip at 1200px+. Email/Resume nested in it
+   paint as an orphaned bottom-left "Email" label. Hide them on the rail;
+   they remain in the in-flow footer below 1200px and in the header. */
+@media (min-width: 1200px) {
+	body.hero-themed:not(.home) .footer .footer-links {
+		display: none;
+	}
 }
 
 /* ── Blog post code blocks ────────────────────────────────────────────────
