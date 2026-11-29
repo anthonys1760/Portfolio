@@ -456,24 +456,38 @@ body.home .trust-split .trust-val a:is(:hover, :focus, :focus-visible) {
 	padding: 18px 20px;
 	min-width: 0;
 }
-.case-card .mark,
-.case-row .mark {
-	width: 44px;
-	height: 44px;
-	border-radius: 12px;
-	background: rgba(75, 255, 165, 0.1);
-	border: 1px solid rgba(75, 255, 165, 0.3);
-	display: grid;
-	place-items: center;
-	color: #4bffa5;
-	font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
-	font-size: 13px;
-	margin-bottom: 10px;
+.case-heading {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
 }
-#rogue-river-labs .mark {
-	background: rgba(255, 159, 67, 0.12);
-	border-color: rgba(255, 159, 67, 0.4);
-	color: #FF9F43;
+.case-heading h2,
+.case-heading h3 {
+	margin: 0;
+	min-width: 0;
+}
+.case-card .app-icon,
+.case-row .app-icon,
+.work-card .app-icon {
+	width: 48px;
+	height: 48px;
+	flex: none;
+	display: block;
+	object-fit: cover;
+	border-radius: 22.5%;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+	background: none;
+}
+@media (min-width: 768px) {
+	.case-card .app-icon,
+	.case-row .app-icon,
+	.work-card .app-icon {
+		width: 56px;
+		height: 56px;
+	}
 }
 .case-row h3 { font-size: 18px; margin: 0; }
 .case-row p {
@@ -1771,19 +1785,6 @@ body.home .work-card {
 	border-radius: 18px;
 	background: rgba(255, 255, 255, 0.04);
 	border: 1px solid rgba(255, 255, 255, 0.1);
-}
-body.home .work-card .mark {
-	width: 44px;
-	height: 44px;
-	border-radius: 12px;
-	background: rgba(75, 255, 165, 0.1);
-	border: 1px solid rgba(75, 255, 165, 0.3);
-	display: grid;
-	place-items: center;
-	color: #4bffa5;
-	font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
-	font-size: 13px;
-	margin: 0 0 12px;
 }
 body.home .work-card h3 {
 	margin: 0;
