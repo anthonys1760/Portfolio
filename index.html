@@ -60,7 +60,7 @@
 	<link rel="stylesheet" href="css/solid.css?v=20261120c" />
 	<link rel="stylesheet" href="css/hero-theme.css?v=20261128k">
 	<link rel="stylesheet" href="/css/review-fixes.css?v=20261128h">
-	<link rel="stylesheet" href="/css/hero-split.css?v=20261128d">
+	<link rel="stylesheet" href="/css/hero-split.css?v=20261128m">
 	<link rel="stylesheet" href="/css/drawbridge.css?v=20261128e">
 
 	<!-- Favicon -->
@@ -290,8 +290,9 @@
 										<p class="hero-proof"><strong>Lead Systems Engineer</strong>, SpartanNash · <strong>PenTest+</strong> certified</p>
 										<p class="hero-availability">Open to full-time roles and contract or freelance work.</p>
 									</div>
-									<figure class="hero-stage">
-										<div class="hero-term" role="region" aria-labelledby="hero-term-title">
+									<figure class="hero-stage" aria-labelledby="hero-fig-label">
+										<figcaption class="hero-fig-label" id="hero-fig-label"><strong>Drawbridge</strong>: my open-source security gateway for AI agents</figcaption>
+										<div class="hero-term" role="group" aria-labelledby="hero-term-title">
 											<div class="hero-term-bar">
 												<span class="hero-term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
 												<span class="hero-term-title" id="hero-term-title">drawbridge · audit</span>
@@ -301,51 +302,32 @@
 													<span class="term-prompt" aria-hidden="true">$</span>
 													<span class="term-cmd">drawbridge audit</span>
 												</p>
-												<ul class="term-log">
-													<li>
-														<span class="tool">notes__read</span>
-														<span class="stat stat-ok">wrapped</span>
-														<span class="detail">&lt;&lt;untrusted&gt;&gt; … &lt;&lt;end untrusted&gt;&gt;</span>
+												<ol class="sb" role="list">
+													<li class="sb-step">
+														<span class="sb-n" aria-hidden="true">1</span>
+														<p class="sb-head">The agent reads a note</p>
+														<div class="sb-line"><p class="sb-chip"><span class="tool">notes__read</span><span class="r-chip ok">wrapped</span><span class="sb-gloss">as untrusted</span></p></div>
 													</li>
-													<li>
-														<span class="tool">session</span>
-														<span class="stat stat-warn">tainted</span>
+													<li class="sb-step">
+														<span class="sb-n" aria-hidden="true">2</span>
+														<p class="sb-head">Drawbridge flags the session</p>
+														<div class="sb-line"><p class="sb-chip"><span class="tool">session</span><span class="r-chip warn">tainted</span></p></div>
 													</li>
-													<li>
-														<span class="tool">mail__send</span>
-														<span class="stat stat-warn">held</span>
-														<span class="reason">Untrusted content entered this session</span>
+													<li class="sb-step">
+														<span class="sb-n" aria-hidden="true">3</span>
+														<p class="sb-head">The agent tries to send an email</p>
+														<div class="sb-line"><p class="sb-chip"><span class="tool">mail__send</span><span class="r-chip warn">held</span></p><p class="sb-badge"><span aria-hidden="true">●</span> Waiting for approval</p></div>
 													</li>
-												</ul>
+												</ol>
+												<p class="hero-why">Untrusted content entered this session, so risky actions wait for you.</p>
 												<div class="term-actions">
 													<a class="term-cta solid" href="/projects/drawbridge/">View product →</a>
 													<a class="term-cta" href="/drawbridge/replay/" aria-label="Try the Drawbridge replay">Try the replay <span aria-hidden="true">↗</span></a>
 												</div>
-												<p class="term-cmdrow">
-													<span class="term-prompt" aria-hidden="true">$</span>
-													<span class="term-cmd">open</span>
-												</p>
-												<nav class="term-links" aria-label="Writing and apps">
-													<div class="term-linkrow">
-														<span class="name">HackerNoon</span>
-														<a class="dest" href="https://hackernoon.com/u/Gh0st2059" target="_blank" rel="noopener" aria-label="HackerNoon author profile (opens in a new tab)">Profile <span aria-hidden="true">↗</span></a>
-													</div>
-													<div class="term-linkrow">
-														<span class="name">CastLog</span>
-														<span class="dests">
-															<a href="https://apps.apple.com/app/id6766137949" target="_blank" rel="noopener" aria-label="CastLog on the App Store (opens in a new tab)">App Store <span aria-hidden="true">↗</span></a>
-															<a href="https://castlogapp.com/#android-invite" target="_blank" rel="noopener" aria-label="CastLog Android open beta (opens in a new tab)">Android <span aria-hidden="true">↗</span></a>
-														</span>
-													</div>
-													<div class="term-linkrow">
-														<span class="name">Nutrilogix</span>
-														<a class="dest" href="https://testflight.apple.com/join/7tFSghHS" target="_blank" rel="noopener" aria-label="Nutrilogix on TestFlight (opens in a new tab)">TestFlight <span aria-hidden="true">↗</span></a>
-													</div>
-												</nav>
 											</div>
 											<div class="term-foot">
 												<span class="ok">8/8 scripted attacks pass</span>
-												<span>Open source · Apache-2.0</span>
+												<span>Open source · Apache-2.0 · Pre-release</span>
 											</div>
 										</div>
 									</figure>
