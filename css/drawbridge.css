@@ -142,6 +142,22 @@ body.home .db-spotlight-sec a:focus-visible {
 	width: 32px;
 	height: 32px;
 }
+.db-spot-copy .mark {
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: rgba(75, 255, 165, 0.1);
+	border: 1px solid rgba(75, 255, 165, 0.3);
+	display: grid;
+	place-items: center;
+	margin: 0;
+}
+.db-spot-copy .mark img,
+#drawbridge .mark img {
+	width: 28px;
+	height: 28px;
+	display: block;
+}
 .dh1 {
 	font-size: 56px;
 	line-height: 1.04;
