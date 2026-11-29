@@ -600,9 +600,8 @@ body.home .db-ghost {
 	justify-content: center;
 	padding: 18px 14px 10px;
 	/* Match Selected work device-card backdrop (no amber crop frame). */
-	background:
-		radial-gradient(ellipse at 50% 42%, rgba(75, 255, 165, 0.22), transparent 68%),
-		linear-gradient(180deg, #1c2a24 0%, #141c1a 100%);
+	/* Token defined in review-fixes.css (:root --device-well-bg); that sheet loads on home. */
+	background: var(--device-well-bg);
 }
 .db-spot-art picture {
 	display: block;

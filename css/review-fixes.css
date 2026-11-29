@@ -1,5 +1,12 @@
 /* Review fixes — loaded after the theme so these values win. */
 
+/* Shared device-well backdrop (home Selected work, home Drawbridge spot, Portfolio cards). */
+:root {
+	--device-well-bg:
+		radial-gradient(ellipse at 50% 42%, rgba(75, 255, 165, 0.22), transparent 68%),
+		linear-gradient(180deg, #1c2a24 0%, #141c1a 100%);
+}
+
 /* 1. Homepage split hero. The section grows with the content.
    Do not lock it to the viewport — that left a void under the card. */
 body.home .section.started {
@@ -1478,6 +1485,13 @@ body.portfolio .case-shots {
 	justify-content: flex-start;
 	align-self: start;
 }
+body.portfolio .case-shots figure,
+body.portfolio .case-row .case-media {
+	padding: 6px;
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--device-well-bg);
+}
 body.portfolio .case-shots img,
 body.portfolio .case-row .case-media img {
 	width: 100%;
@@ -1485,6 +1499,8 @@ body.portfolio .case-row .case-media img {
 	aspect-ratio: 1600 / 1000;
 	object-fit: contain;
 	flex: none;
+	border-radius: 14px;
+	background: transparent;
 }
 body.portfolio .case-rows {
 	align-items: stretch;
@@ -1813,9 +1829,7 @@ body.home .work-media {
 	margin: 14px 0 0;
 	padding: 6px;
 	border-radius: 14px;
-	background:
-		radial-gradient(ellipse at 50% 42%, rgba(75, 255, 165, 0.22), transparent 68%),
-		linear-gradient(180deg, #1c2a24 0%, #141c1a 100%);
+	background: var(--device-well-bg);
 }
 body.home .work-media img {
 	display: block;
