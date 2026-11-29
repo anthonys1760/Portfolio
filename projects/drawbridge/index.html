@@ -66,7 +66,7 @@
 	<link rel="stylesheet" href="/css/solid.css" />
 	<link rel="stylesheet" href="/css/hero-theme.css?v=20261128k" />
 	<link rel="stylesheet" href="/css/review-fixes.css?v=20261128h" />
-	<link rel="stylesheet" href="/css/drawbridge.css?v=20261128n" />
+	<link rel="stylesheet" href="/css/drawbridge.css?v=20261128o" />
 
 	<script type="application/ld+json">
 {
@@ -164,6 +164,7 @@
 								<div class="ctas">
 									<a class="hero-cta" href="#proof">Try the replay <span aria-hidden="true">↓</span></a>
 									<a class="hero-cta outline" href="https://github.com/anthonys1760/drawbridge" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+									<a class="hero-cta outline" href="#early-access">Get early access</a>
 								</div>
 								<a class="v2-proofchip" href="#proof"><i aria-hidden="true"></i>8/8 scripted attacks pass</a>
 							</div>
@@ -436,11 +437,62 @@ pnpm demo</code></pre>
 							</ul>
 						</div>
 						<a class="nextp" href="/portfolio.html#voicelift"><span><span class="db-kick" style="display:block;margin:0">next project</span><b>VoiceLift</b></span><span class="mint" aria-hidden="true">→</span></a>
-						<nav class="v2-contact" aria-label="Contact">
-							<a href="mailto:anthony.smith1760@gmail.com">Email</a>
-							<a href="/contact.html">Get in touch</a>
-						</nav>
 					</section>
+
+					<section class="dsec2 v2-waitlist-sec" id="early-access" aria-labelledby="early-access-title">
+						<p class="db-kick">// 08 early access</p>
+						<h2 id="early-access-title">Get early access to Drawbridge for teams</h2>
+						<p class="intro">Drawbridge stays free and open source. I'm exploring a managed control plane that runs alongside your self-hosted gateway: a shared approvals inbox, a central audit log, and team policies. Join the waitlist to hear first and help shape it.</p>
+						<form class="v2-waitlist" id="waitlist-form" action="https://formspree.io/f/mbgoepgv" method="POST">
+							<input type="hidden" name="_subject" value="Drawbridge waitlist signup">
+							<div class="v2-hp" aria-hidden="true">
+								<label for="waitlist-gotcha">Company website</label>
+								<input type="text" id="waitlist-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+							</div>
+							<div class="v2-field">
+								<label for="waitlist-email">Email</label>
+								<input type="email" id="waitlist-email" name="email" autocomplete="email" required>
+							</div>
+							<div class="v2-field">
+								<label for="waitlist-role">Role</label>
+								<select id="waitlist-role" name="role">
+									<option value="">Select (optional)</option>
+									<option value="Engineer/Developer">Engineer/Developer</option>
+									<option value="Security/AppSec">Security/AppSec</option>
+									<option value="Platform/DevOps">Platform/DevOps</option>
+									<option value="Engineering leader">Engineering leader</option>
+									<option value="Founder">Founder</option>
+									<option value="Other">Other</option>
+								</select>
+							</div>
+							<div class="v2-field">
+								<label for="waitlist-team-size">Team size</label>
+								<select id="waitlist-team-size" name="team_size">
+									<option value="">Select (optional)</option>
+									<option value="Just me">Just me</option>
+									<option value="2-10">2-10</option>
+									<option value="11-50">11-50</option>
+									<option value="51-200">51-200</option>
+									<option value="200+">200+</option>
+								</select>
+							</div>
+							<fieldset class="v2-field v2-radios">
+								<legend>Do you run MCP servers with AI agents?</legend>
+								<label for="waitlist-mcp-yes"><input type="radio" id="waitlist-mcp-yes" name="mcp_use" value="Yes, today"> Yes, today</label>
+								<label for="waitlist-mcp-plan"><input type="radio" id="waitlist-mcp-plan" name="mcp_use" value="Planning to within 90 days"> Planning to within 90 days</label>
+								<label for="waitlist-mcp-no"><input type="radio" id="waitlist-mcp-no" name="mcp_use" value="Not planned"> Not planned</label>
+							</fieldset>
+							<div class="v2-waitlist-actions">
+								<button type="submit" class="hero-cta" id="waitlist-submit">Join the waitlist</button>
+								<p class="v2-waitlist-note">No spam. Just launch news and an occasional question.</p>
+							</div>
+							<p class="v2-waitlist-status" id="waitlist-status" role="status" aria-live="polite"></p>
+						</form>
+					</section>
+					<nav class="v2-contact" aria-label="Contact">
+						<a href="mailto:anthony.smith1760@gmail.com">Email</a>
+						<a href="/contact.html">Get in touch</a>
+					</nav>
 
 					<footer class="footer">
 						<div class="copy">
@@ -488,6 +540,7 @@ pnpm demo</code></pre>
 	<script defer src="/js/grained.js"></script>
 	<script defer src="/js/scripts.js?v=20261128h"></script>
 	<script defer src="/js/enhancements.js?v=20261128l"></script>
+	<script defer src="/js/drawbridge-waitlist.js?v=20261128o"></script>
 	<script>
 	(function () {
 		var poster = document.getElementById('replay-poster');
