@@ -1840,6 +1840,7 @@ body.home .work-media img {
 	aspect-ratio: 1600 / 1000;
 	object-fit: contain;
 	border-radius: 14px;
+	background: transparent;
 }
 body.home .work-link {
 	display: inline-flex;
