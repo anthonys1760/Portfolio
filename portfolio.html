@@ -25,7 +25,7 @@
 	<!-- Meta -->
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="description" content="Selected work by Anthony Smith: CastLog, Nutrilogix, VoiceLift, CallCatch, Drawbridge, and Rogue River Labs. React Native, AI apps, and API security." />
+	<meta name="description" content="Selected work by Anthony Smith: CastLog, CastLog MCP, Nutrilogix, VoiceLift, CallCatch, Drawbridge, and Rogue River Labs. React Native, AI apps, and API security." />
 	<meta name="keywords" content="anthony smith portfolio, react native projects, ai apps, full stack projects, senior engineer portfolio" />
 	<meta name="author" content="Anthony Smith" />
 	<meta name="robots" content="index, follow">
@@ -40,14 +40,14 @@
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://anthonysdigital.net/portfolio.html">
 	<meta property="og:title" content="Portfolio — Anthony Smith | Selected Work">
-	<meta property="og:description" content="Selected work by Anthony Smith: CastLog, Nutrilogix, VoiceLift, CallCatch, Drawbridge, and Rogue River Labs. React Native, AI apps, and API security.">
+	<meta property="og:description" content="Selected work by Anthony Smith: CastLog, CastLog MCP, Nutrilogix, VoiceLift, CallCatch, Drawbridge, and Rogue River Labs. React Native, AI apps, and API security.">
 	<meta property="og:image" content="https://anthonysdigital.net/images/og-card.jpg">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
 	<meta property="og:image:alt" content="Anthony Smith, Senior Software Engineer. Mobile apps, APIs and AppSec. 15+ years.">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Portfolio — Anthony Smith | Selected Work">
-	<meta name="twitter:description" content="Selected work by Anthony Smith: CastLog, Nutrilogix, VoiceLift, CallCatch, Drawbridge, and Rogue River Labs. React Native, AI apps, and API security.">
+	<meta name="twitter:description" content="Selected work by Anthony Smith: CastLog, CastLog MCP, Nutrilogix, VoiceLift, CallCatch, Drawbridge, and Rogue River Labs. React Native, AI apps, and API security.">
 	<meta name="twitter:image" content="https://anthonysdigital.net/images/og-card.jpg">
 
 	<!-- Title -->
@@ -141,7 +141,7 @@
       "@id": "https://anthonysdigital.net/portfolio.html#work",
       "name": "Selected work",
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
-      "numberOfItems": 5,
+      "numberOfItems": 6,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -162,6 +162,19 @@
           "position": 2,
           "item": {
             "@type": "SoftwareApplication",
+            "name": "CastLog MCP",
+            "url": "https://anthonys1760.github.io/CastLog-mcp/",
+            "description": "An MCP server for a fishing log that never gives away your spots. Demo mode serves four read-only tools over synthetic catches and recorded weather. Account mode is Planned and is not in this build.",
+            "creator": {
+              "@id": "https://anthonysdigital.net/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
             "name": "Nutrilogix",
             "url": "https://nutrilogix-ai.com/",
             "description": "AI nutrition tracking. Take a photo or say what you ate to log calories and macros, and sync workouts from Apple Health and Google Fit. The iOS beta is open. Android is coming soon.",
@@ -173,7 +186,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "item": {
             "@type": "SoftwareApplication",
             "name": "VoiceLift",
@@ -186,7 +199,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "item": {
             "@type": "SoftwareApplication",
             "name": "CallCatch",
@@ -199,7 +212,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "item": {
             "@type": "SoftwareApplication",
             "name": "Drawbridge",
@@ -373,6 +386,37 @@
 							</article>
 
 							<div class="case-rows">
+								<article class="case-row" id="castlog-mcp">
+									<figure class="case-media">
+										<picture>
+											<source type="image/avif" srcset="images/projects/castlog-mcp-devices.avif?v=20261129t">
+											<source type="image/webp" srcset="images/projects/castlog-mcp-devices.webp?v=20261129t">
+											<img src="images/projects/castlog-mcp-devices.png?v=20261129t" width="1600" height="1000" alt="CastLog MCP landing page shown on a laptop, tablet and phone" loading="lazy" decoding="async" />
+										</picture>
+									</figure>
+									<div class="case-heading">
+										<img class="app-icon" src="/images/app-icons/castlog-mcp-112.png" srcset="/images/app-icons/castlog-mcp-112.png 2x, /images/app-icons/castlog-mcp-168.png 3x" width="56" height="56" alt="">
+										<h3>CastLog MCP</h3>
+									</div>
+									<span class="status-pill"><i></i>Demo · hosted demo live · Account mode Planned</span>
+									<p>An MCP server for a fishing log that never gives away your spots. Four read-only tools, alias-only places, a leak guard, and the same bite-score code as the CastLog app. Designed to sit behind Drawbridge later.</p>
+									<dl class="case-dl">
+										<dt>Problem</dt>
+										<dd>A fishing log's spots must not leave as coordinates or real water names.</dd>
+										<dt>My role</dt>
+										<dd>Author and maintainer.</dd>
+										<dt>Stack</dt>
+										<dd><span class="tag">MCP</span><span class="tag">TypeScript</span><span class="tag">Node.js 22</span></dd>
+										<dt>Outcome</dt>
+										<dd>Demo mode live: stdio and hosted Streamable HTTP. Account mode is Planned and is not in this build.</dd>
+									</dl>
+									<div class="row-links">
+										<a class="row-link" href="https://github.com/anthonys1760/CastLog-mcp" target="_blank" rel="noopener">GitHub<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+										<a class="row-link" href="https://anthonys1760.github.io/CastLog-mcp/" target="_blank" rel="noopener">Landing page<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+										<a class="row-link" href="https://castlog-mcp.vercel.app/api/mcp" target="_blank" rel="noopener">Hosted demo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+									</div>
+								</article>
+
 								<article class="case-row" id="nutrilogix">
 									<figure class="case-media">
 										<picture>
