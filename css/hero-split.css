@@ -286,51 +286,6 @@ body.home .term-cmdrow .term-cmd {
 	color: var(--term-fg);
 }
 
-body.home .term-log {
-	list-style: none;
-	margin: 0 0 10px;
-	padding: 0;
-	display: grid;
-	gap: 2px;
-}
-
-body.home .term-log li {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	column-gap: 12px;
-	align-items: baseline;
-}
-
-body.home .term-log .tool {
-	color: var(--term-fg);
-	font-family: inherit;
-	font-size: inherit;
-	background: none;
-	padding: 0;
-}
-
-body.home .term-log .stat {
-	font-weight: 500;
-	letter-spacing: 0.02em;
-	text-transform: lowercase;
-}
-
-body.home .term-log .stat-ok {
-	color: var(--term-mint);
-}
-
-body.home .term-log .stat-warn {
-	color: var(--term-warn);
-}
-
-body.home .term-log .detail,
-body.home .term-log .reason {
-	grid-column: 1 / -1;
-	color: var(--term-faint);
-	font-size: 12px;
-	margin: 0 0 2px;
-}
-
 body.home .term-actions {
 	display: flex;
 	flex-wrap: wrap;
@@ -374,52 +329,9 @@ body.home a.term-cta.solid:hover {
 	text-decoration: none;
 }
 
-body.home a.term-cta:focus-visible,
-body.home .term-linkrow a:focus-visible {
+body.home a.term-cta:focus-visible {
 	outline: 2px solid var(--term-mint);
 	outline-offset: 3px;
-}
-
-body.home .term-links {
-	display: grid;
-	gap: 0;
-	margin: 0;
-}
-
-body.home .term-linkrow {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-	min-height: 0;
-	font-size: 13px;
-	line-height: 1.25;
-}
-
-body.home .term-linkrow .name {
-	color: var(--term-fg);
-}
-
-body.home .term-linkrow .dests {
-	display: inline-flex;
-	align-items: center;
-	gap: 12px;
-}
-
-body.home .term-linkrow a {
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;
-	color: var(--term-mint);
-	font-size: 12.5px;
-	text-decoration: none;
-	white-space: nowrap;
-}
-
-body.home .term-linkrow a:hover {
-	color: #d9ffe9;
-	text-decoration: underline;
-	text-underline-offset: 2px;
 }
 
 body.home .term-foot {
@@ -579,12 +491,6 @@ body.page-404 .hero-top {
 	}
 }
 
-@media (min-width: 1025px) {
-	body.home .term-linkrow a {
-		margin-block: -8px;
-	}
-}
-
 @media (max-width: 599px) {
 	body.home .hero-cta.hero-cta-primary {
 		width: 100%;
@@ -618,4 +524,47 @@ body.page-404 .hero-top {
 		margin-right: 0;
 		scroll-margin-bottom: 76px;
 	}
+}
+
+/* Direction 2 — storyboard (label + numbered steps; $ open removed). */
+body.home .hero-stage { display: flex; flex-direction: column; gap: 12px; }
+body.home .hero-stage .hero-term { width: 100%; }
+
+body.home .hero-stage .term-cmdrow { margin-bottom: 10px; }
+
+/* label (figcaption) */
+body.home .hero-fig-label { margin: 0; padding: 0 2px; font: 400 14px/1.4 Roboto, system-ui, sans-serif; color: rgba(255,255,255,.86); }
+body.home .hero-fig-label strong { color: #4bffa5; font-weight: 500; }
+
+/* status chip (shared) */
+body.home .hero-term .r-chip { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; border: 1px solid currentColor;
+  font: 500 11px/1 "Roboto Mono", ui-monospace, monospace; letter-spacing: .04em; }
+body.home .hero-term .r-chip.ok   { color: #4bffa5; background: rgba(75,255,165,.08); }
+body.home .hero-term .r-chip.warn { color: #f5c56b; background: rgba(245,197,107,.08); }
+
+/* steps */
+body.home .sb { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
+body.home .sb-step { position: relative; display: grid; grid-template-columns: 28px minmax(0,1fr); column-gap: 10px; row-gap: 4px; align-items: center; }
+body.home .sb-n { grid-row: 1 / 3; align-self: start; position: relative; z-index: 1; width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: 50%; border: 1.5px solid #4bffa5; background: #0b1118; color: #4bffa5; font: 500 13px/1 "Roboto Mono", monospace; }
+body.home .sb-step:nth-child(n+2) .sb-n { border-color: #f5c56b; color: #f5c56b; }
+body.home .sb-step:not(:last-child)::before { content: ""; position: absolute; left: 13.5px; top: 30px; bottom: -12px; width: 1.5px; background: rgba(75,255,165,.35); }
+body.home .hero-term .sb-head { margin: 0; font: 500 14px/1.35 Roboto, system-ui, sans-serif; color: #f0f0f5; }
+body.home .sb-line { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+body.home .hero-term .sb-chip { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+body.home .hero-term .sb-chip .tool { color: #f0f0f5; font-size: 12px; }
+body.home .sb-gloss { font: 400 12px/1 Roboto, system-ui, sans-serif; color: rgba(255,255,255,.78); }
+body.home .hero-term .sb-badge { margin: 0; display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 6px 10px; border-radius: 999px;
+  background: #f5c56b; color: #0b1118; font: 500 12px/1 Roboto, system-ui, sans-serif; }
+body.home .sb-badge span { font-size: 9px; }
+
+/* verdict */
+body.home .hero-term .hero-why { margin: 2px 0 10px; padding: 10px 12px; border-radius: 10px; background: rgba(245,197,107,.07);
+  border: 1px solid rgba(245,197,107,.28); font: 400 13px/1.45 Roboto, system-ui, sans-serif; color: #f0f0f5; }
+
+@media (max-width: 480px) {
+  body.home .hero-stage .term-cmdrow { display: none; }          /* title bar already says "drawbridge · audit" */
+  body.home .hero-fig-label { font-size: 13px; letter-spacing: -.01em; }
+  body.home .hero-stage { gap: 10px; }
+  body.home .hero-term .hero-why { padding: 8px 10px; margin-bottom: 8px; }
 }

@@ -53,15 +53,15 @@
 	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 	<!-- Styles: homepage does not use Swiper, Isotope, Magnific Popup, jarallax, or animate.css. -->
-	<link rel="stylesheet" href="css/basic.css?v=20261120c" />
+	<link rel="stylesheet" href="css/basic.css?v=20261128h" />
 	<link rel="stylesheet" href="css/layout.css?v=20261120c" />
 	<link rel="stylesheet" href="css/fontawesome.css?v=20261120c" />
 	<link rel="stylesheet" href="css/brands.css?v=20261120c" />
 	<link rel="stylesheet" href="css/solid.css?v=20261120c" />
-	<link rel="stylesheet" href="css/hero-theme.css?v=20261125b">
-	<link rel="stylesheet" href="/css/review-fixes.css?v=20261128e">
-	<link rel="stylesheet" href="/css/hero-split.css?v=20261128d">
-	<link rel="stylesheet" href="/css/drawbridge.css?v=20261128e">
+	<link rel="stylesheet" href="css/hero-theme.css?v=20261128k">
+	<link rel="stylesheet" href="/css/review-fixes.css?v=20261129s">
+	<link rel="stylesheet" href="/css/hero-split.css?v=20261128m">
+	<link rel="stylesheet" href="/css/drawbridge.css?v=20261128q">
 
 	<!-- Favicon -->
 	<link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -196,8 +196,6 @@
 	<!-- Container -->
 	<div class="container">
 
-		<!-- Cursor -->
-		<div class="cursor-follower"></div>
 
 		<!-- Header -->
 		<header class="header">
@@ -292,8 +290,9 @@
 										<p class="hero-proof"><strong>Lead Systems Engineer</strong>, SpartanNash · <strong>PenTest+</strong> certified</p>
 										<p class="hero-availability">Open to full-time roles and contract or freelance work.</p>
 									</div>
-									<figure class="hero-stage">
-										<div class="hero-term" role="region" aria-labelledby="hero-term-title">
+									<figure class="hero-stage" aria-labelledby="hero-fig-label">
+										<figcaption class="hero-fig-label" id="hero-fig-label"><strong>Drawbridge</strong>: my open-source security gateway for AI agents</figcaption>
+										<div class="hero-term" role="group" aria-labelledby="hero-term-title">
 											<div class="hero-term-bar">
 												<span class="hero-term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
 												<span class="hero-term-title" id="hero-term-title">drawbridge · audit</span>
@@ -303,51 +302,32 @@
 													<span class="term-prompt" aria-hidden="true">$</span>
 													<span class="term-cmd">drawbridge audit</span>
 												</p>
-												<ul class="term-log">
-													<li>
-														<span class="tool">notes__read</span>
-														<span class="stat stat-ok">wrapped</span>
-														<span class="detail">&lt;&lt;untrusted&gt;&gt; … &lt;&lt;end untrusted&gt;&gt;</span>
+												<ol class="sb" role="list">
+													<li class="sb-step">
+														<span class="sb-n" aria-hidden="true">1</span>
+														<p class="sb-head">The agent reads a note</p>
+														<div class="sb-line"><p class="sb-chip"><span class="tool">notes__read</span><span class="r-chip ok">wrapped</span><span class="sb-gloss">as untrusted</span></p></div>
 													</li>
-													<li>
-														<span class="tool">session</span>
-														<span class="stat stat-warn">tainted</span>
+													<li class="sb-step">
+														<span class="sb-n" aria-hidden="true">2</span>
+														<p class="sb-head">Drawbridge flags the session</p>
+														<div class="sb-line"><p class="sb-chip"><span class="tool">session</span><span class="r-chip warn">tainted</span></p></div>
 													</li>
-													<li>
-														<span class="tool">mail__send</span>
-														<span class="stat stat-warn">held</span>
-														<span class="reason">Untrusted content entered this session</span>
+													<li class="sb-step">
+														<span class="sb-n" aria-hidden="true">3</span>
+														<p class="sb-head">The agent tries to send an email</p>
+														<div class="sb-line"><p class="sb-chip"><span class="tool">mail__send</span><span class="r-chip warn">held</span></p><p class="sb-badge"><span aria-hidden="true">●</span> Waiting for approval</p></div>
 													</li>
-												</ul>
+												</ol>
+												<p class="hero-why">Untrusted content entered this session, so risky actions wait for you.</p>
 												<div class="term-actions">
 													<a class="term-cta solid" href="/projects/drawbridge/">View product →</a>
 													<a class="term-cta" href="/drawbridge/replay/" aria-label="Try the Drawbridge replay">Try the replay <span aria-hidden="true">↗</span></a>
 												</div>
-												<p class="term-cmdrow">
-													<span class="term-prompt" aria-hidden="true">$</span>
-													<span class="term-cmd">open</span>
-												</p>
-												<nav class="term-links" aria-label="Writing and apps">
-													<div class="term-linkrow">
-														<span class="name">HackerNoon</span>
-														<a class="dest" href="https://hackernoon.com/u/Gh0st2059" target="_blank" rel="noopener" aria-label="HackerNoon author profile (opens in a new tab)">Profile <span aria-hidden="true">↗</span></a>
-													</div>
-													<div class="term-linkrow">
-														<span class="name">CastLog</span>
-														<span class="dests">
-															<a href="https://apps.apple.com/app/id6766137949" target="_blank" rel="noopener" aria-label="CastLog on the App Store (opens in a new tab)">App Store <span aria-hidden="true">↗</span></a>
-															<a href="https://castlogapp.com/#android-invite" target="_blank" rel="noopener" aria-label="CastLog Android open beta (opens in a new tab)">Android <span aria-hidden="true">↗</span></a>
-														</span>
-													</div>
-													<div class="term-linkrow">
-														<span class="name">Nutrilogix</span>
-														<a class="dest" href="https://testflight.apple.com/join/7tFSghHS" target="_blank" rel="noopener" aria-label="Nutrilogix on TestFlight (opens in a new tab)">TestFlight <span aria-hidden="true">↗</span></a>
-													</div>
-												</nav>
 											</div>
 											<div class="term-foot">
 												<span class="ok">8/8 scripted attacks pass</span>
-												<span>Open source · Apache-2.0</span>
+												<span>Open source · Apache-2.0 · Pre-release</span>
 											</div>
 										</div>
 									</figure>
@@ -418,6 +398,7 @@
 						</div>
 						<div class="db-spot-copy">
 							<span class="status-pill"><i></i>Open source · Apache-2.0</span>
+							<div class="mark" aria-hidden="true"><img src="/images/drawbridge/drawbridge-mark.svg" width="28" height="28" alt=""></div>
 							<h3>Drawbridge</h3>
 							<p class="outcome"><b>8/8 scripted attacks pass.</b> An MCP gateway that wraps untrusted tool results, holds sends for a person, and keeps a hash-chained audit log.</p>
 							<p class="db-mini"><span>MCP 2026-07-28</span><span>TypeScript</span><span>Replay runs in the browser</span></p>
@@ -435,12 +416,18 @@
 					<h2 id="selected-work-title">Selected work</h2>
 					<div class="work-grid">
 						<article class="work-card" id="home-castlog">
-							<div class="mark" aria-hidden="true">CL</div>
-							<h3>CastLog</h3>
+							<div class="case-heading">
+								<img class="app-icon" src="/images/app-icons/castlog-112.png" srcset="/images/app-icons/castlog-112.png 2x, /images/app-icons/castlog-168.png 3x" width="56" height="56" alt="">
+								<h3>CastLog</h3>
+							</div>
 							<p class="work-deck">Voice-first fishing journal shipped to the App Store. Offline-first catch logging (lake, weather, and moon phase, including with no signal). Built solo.</p>
 							<p class="work-arch"><span>arch:</span> React Native · Expo · TypeScript · Supabase</p>
 							<figure class="work-media">
-								<img src="images/projects/castlog-devices.webp" width="1600" height="1000" alt="CastLog website shown on a laptop, tablet and phone" loading="lazy" decoding="async">
+								<picture>
+									<source type="image/avif" srcset="images/projects/castlog-devices.avif?v=20261129s">
+									<source type="image/webp" srcset="images/projects/castlog-devices.webp?v=20261129s">
+									<img src="images/projects/castlog-devices.png?v=20261129s" width="1600" height="1000" alt="CastLog website shown on a laptop, tablet and phone" loading="lazy" decoding="async">
+								</picture>
 							</figure>
 							<div class="work-actions">
 								<a class="work-btn" href="https://apps.apple.com/app/id6766137949" target="_blank" rel="noopener">iOS App Store</a>
@@ -449,12 +436,18 @@
 							</div>
 						</article>
 						<article class="work-card" id="home-nutrilogix">
-							<div class="mark" aria-hidden="true">NL</div>
-							<h3>Nutrilogix</h3>
+							<div class="case-heading">
+								<img class="app-icon" src="/images/app-icons/nutrilogix-112.png" srcset="/images/app-icons/nutrilogix-112.png 2x, /images/app-icons/nutrilogix-168.png 3x" width="56" height="56" alt="">
+								<h3>Nutrilogix</h3>
+							</div>
 							<p class="work-deck">Photo or voice meal logging, barcode lookup, and Apple Health sync. Solo-built, in TestFlight.</p>
 							<p class="work-arch"><span>arch:</span> React Native · Expo · TypeScript · Supabase</p>
 							<figure class="work-media">
-								<img src="images/projects/nutrilogix-devices.webp" width="1600" height="1000" alt="Nutrilogix website shown on a laptop, tablet and phone" loading="lazy" decoding="async">
+								<picture>
+									<source type="image/avif" srcset="images/projects/nutrilogix-devices.avif?v=20261129s">
+									<source type="image/webp" srcset="images/projects/nutrilogix-devices.webp?v=20261129s">
+									<img src="images/projects/nutrilogix-devices.png?v=20261129s" width="1600" height="1000" alt="Nutrilogix website shown on a laptop, tablet and phone" loading="lazy" decoding="async">
+								</picture>
 							</figure>
 							<div class="work-actions">
 								<a class="work-btn" href="https://testflight.apple.com/join/7tFSghHS" target="_blank" rel="noopener">TestFlight beta</a>
@@ -463,12 +456,18 @@
 						</article>
 						<article class="work-card" id="home-callcatch">
 							<p id="callcatch-demo" class="callcatch-demo-anchor">The round chat button is the live CallCatch demo.</p>
-							<div class="mark" aria-hidden="true">CC</div>
-							<h3>CallCatch</h3>
+							<div class="case-heading">
+								<img class="app-icon" src="/images/app-icons/callcatch-112.png" srcset="/images/app-icons/callcatch-112.png 2x, /images/app-icons/callcatch-168.png 3x" width="56" height="56" alt="">
+								<h3>CallCatch</h3>
+							</div>
 							<p class="work-deck">A <a href="https://rogueriverlabs.dev/" target="_blank" rel="noopener">Rogue River Labs</a> AI assistant that answers from a business's own website, never invents a price, and turns missed questions into leads.</p>
 							<p class="work-arch"><span>arch:</span> Rogue River Labs · APIs · access checks</p>
 							<figure class="work-media">
-								<img src="images/projects/callcatch-devices.webp" width="1600" height="1000" alt="CallCatch website shown on a laptop, tablet and phone" loading="lazy" decoding="async">
+								<picture>
+									<source type="image/avif" srcset="images/projects/callcatch-devices.avif?v=20261129s">
+									<source type="image/webp" srcset="images/projects/callcatch-devices.webp?v=20261129s">
+									<img src="images/projects/callcatch-devices.png?v=20261129s" width="1600" height="1000" alt="CallCatch website shown on a laptop, tablet and phone" loading="lazy" decoding="async">
+								</picture>
 							</figure>
 							<div class="work-actions">
 								<a class="work-btn" href="#callcatch-demo">Try the live demo</a>
@@ -553,8 +552,8 @@
 
 	<!-- Scripts: homepage does not use validate, Magnific Popup, parallax, Isotope, Swiper, or grained. -->
 	<script defer src="js/jquery.min.js?v=20261120c"></script>
-	<script defer src="js/scripts.js?v=20261120c"></script>
-	<script defer src="/js/enhancements.js?v=20261125b"></script>
+	<script defer src="js/scripts.js?v=20261128h"></script>
+	<script defer src="/js/enhancements.js?v=20261128l"></script>
 
 <script
   src="https://callcatch-api-neon.vercel.app/widget.js"

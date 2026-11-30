@@ -1,5 +1,12 @@
 /* Review fixes — loaded after the theme so these values win. */
 
+/* Shared device-well backdrop (home Selected work, home Drawbridge spot, Portfolio cards). */
+:root {
+	--device-well-bg:
+		radial-gradient(ellipse at 50% 42%, rgba(75, 255, 165, 0.22), transparent 68%),
+		linear-gradient(180deg, #1c2a24 0%, #141c1a 100%);
+}
+
 /* 1. Homepage split hero. The section grows with the content.
    Do not lock it to the viewport — that left a void under the card. */
 body.home .section.started {
@@ -37,18 +44,6 @@ body.home #hero-cta-wrap {
 	align-items: flex-start;
 	gap: 4px;
 	max-width: none;
-}
-body.home #chat-bubble-assistant {
-	display: block;
-	width: 100%;
-	max-width: none;
-	min-height: 0;
-	max-height: none;
-	overflow: visible;
-	border-radius: 18px;
-	background: rgba(255, 255, 255, 0.04);
-	border: 1px solid rgba(255, 255, 255, 0.1);
-	padding: 20px 22px 22px;
 }
 
 /* 2. Hire-me hero */
@@ -169,23 +164,10 @@ body.home .hero-band {
 	gap: 36px;
 	align-items: stretch;
 }
-body.home .hero-band .hero-chat,
-body.home .hero-band .chat-row {
+body.home .hero-band .hero-chat {
 	display: block;
 	margin: 0;
 	min-width: 0;
-}
-body.home .chat-bubble.assistant.thinking-done .meta-mode {
-	color: rgba(75, 255, 165, 0.85);
-}
-body.home #chat-bubble-assistant p {
-	margin: 0 0 12px;
-	font-size: 15px;
-	line-height: 1.55;
-	color: #f0f0f5;
-}
-body.home #chat-bubble-assistant p:last-child {
-	margin-bottom: 0;
 }
 body.home .trust-split {
 	margin: 0;
@@ -474,24 +456,38 @@ body.home .trust-split .trust-val a:is(:hover, :focus, :focus-visible) {
 	padding: 18px 20px;
 	min-width: 0;
 }
-.case-card .mark,
-.case-row .mark {
-	width: 44px;
-	height: 44px;
-	border-radius: 12px;
-	background: rgba(75, 255, 165, 0.1);
-	border: 1px solid rgba(75, 255, 165, 0.3);
-	display: grid;
-	place-items: center;
-	color: #4bffa5;
-	font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
-	font-size: 13px;
-	margin-bottom: 10px;
+.case-heading {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
 }
-#rogue-river-labs .mark {
-	background: rgba(255, 159, 67, 0.12);
-	border-color: rgba(255, 159, 67, 0.4);
-	color: #FF9F43;
+.case-heading h2,
+.case-heading h3 {
+	margin: 0;
+	min-width: 0;
+}
+.case-card .app-icon,
+.case-row .app-icon,
+.work-card .app-icon {
+	width: 48px;
+	height: 48px;
+	flex: none;
+	display: block;
+	object-fit: cover;
+	border-radius: 22.5%;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+	background: none;
+}
+@media (min-width: 768px) {
+	.case-card .app-icon,
+	.case-row .app-icon,
+	.work-card .app-icon {
+		width: 56px;
+		height: 56px;
+	}
 }
 .case-row h3 { font-size: 18px; margin: 0; }
 .case-row p {
@@ -769,7 +765,6 @@ body.hero-themed .adr-meta,
 }
 .cred-label,
 .exp-meta,
-.assistant-meta,
 .contact-pill strong,
 .archive-count {
 	font-size: 12px !important;
@@ -1420,6 +1415,9 @@ body.about {
 	--portfolio-hero-gap: 64px;
 	--portfolio-page-end: 72px;
 }
+body.portfolio {
+	--portfolio-hero-gap: 40px;
+}
 body.portfolio .section.started.layout-creative,
 body.about .section.started.layout-creative {
 	margin: 0;
@@ -1446,28 +1444,34 @@ body.about .hero-chat-wrap {
 	margin: 0 auto;
 	padding: 166px 0 48px;
 }
+/* Portfolio and About heroes no longer have the AI reply card — keep bottom padding tight. */
+body.portfolio .hero-chat-wrap,
+body.about .hero-chat-wrap {
+	padding-bottom: 24px;
+}
 body.portfolio .hero-name,
 body.portfolio .hero-role,
 body.portfolio .portfolio-support,
 body.about .hero-name,
-body.about .hero-role {
+body.about .hero-role,
+body.about .about-support {
 	margin-left: 0;
 	margin-right: 0;
 }
 body.portfolio .hero-role {
 	margin-bottom: 10px;
 }
-body.portfolio .portfolio-support {
-	margin: 0 0 22px;
-	max-width: 40em;
+body.portfolio .portfolio-support,
+body.about .about-support {
+	margin: 0;
+	max-width: 60ch;
 	font-size: 18px;
 	font-weight: 400;
 	line-height: 1.45;
 	color: rgba(255, 255, 255, 0.72);
 }
-body.portfolio .hero-chat-wrap .chat-row:last-child,
-body.about .hero-chat-wrap .chat-row:last-child {
-	margin-bottom: 0;
+body.about .about-support .accent {
+	color: #4bffa5;
 }
 body.portfolio .section.started + .section,
 body.about .section.started + .section {
@@ -1495,6 +1499,13 @@ body.portfolio .case-shots {
 	justify-content: flex-start;
 	align-self: start;
 }
+body.portfolio .case-shots figure,
+body.portfolio .case-row .case-media {
+	padding: 6px;
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--device-well-bg);
+}
 body.portfolio .case-shots img,
 body.portfolio .case-row .case-media img {
 	width: 100%;
@@ -1502,6 +1513,8 @@ body.portfolio .case-row .case-media img {
 	aspect-ratio: 1600 / 1000;
 	object-fit: contain;
 	flex: none;
+	border-radius: 14px;
+	background: transparent;
 }
 body.portfolio .case-rows {
 	align-items: stretch;
@@ -1559,6 +1572,10 @@ body.portfolio .project-archive {
 		padding-top: 194px;
 		padding-bottom: 72px;
 	}
+	body.portfolio .hero-chat-wrap,
+	body.about .hero-chat-wrap {
+		padding-bottom: 28px;
+	}
 	body.portfolio .section.works .content,
 	body.about .section > .content {
 		width: min(1100px, calc(100% - 100px));
@@ -1586,6 +1603,9 @@ body.portfolio .project-archive {
 	body.about {
 		--portfolio-hero-gap: 88px;
 		--portfolio-page-end: 112px;
+	}
+	body.portfolio {
+		--portfolio-hero-gap: 48px;
 	}
 	body.portfolio .section.works {
 		padding-left: 0;
@@ -1628,11 +1648,14 @@ body.about .section.started .hero-role {
 	margin-bottom: 8px;
 }
 body.about .about-role {
-	margin: 0 0 28px;
+	margin: 0 0 10px;
 	font-size: clamp(18px, 2vw, 22px);
 	font-weight: 500;
 	line-height: 1.3;
 	color: #4bffa5;
+}
+body.about .hero-cta-wrap.static {
+	margin-top: 18px;
 }
 
 /* Homepage "What I do" and FAQ. Same column, card, and gap rhythm as the
@@ -1763,19 +1786,6 @@ body.home .work-card {
 	background: rgba(255, 255, 255, 0.04);
 	border: 1px solid rgba(255, 255, 255, 0.1);
 }
-body.home .work-card .mark {
-	width: 44px;
-	height: 44px;
-	border-radius: 12px;
-	background: rgba(75, 255, 165, 0.1);
-	border: 1px solid rgba(75, 255, 165, 0.3);
-	display: grid;
-	place-items: center;
-	color: #4bffa5;
-	font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
-	font-size: 13px;
-	margin: 0 0 12px;
-}
 body.home .work-card h3 {
 	margin: 0;
 	font-size: 22px;
@@ -1820,9 +1830,7 @@ body.home .work-media {
 	margin: 14px 0 0;
 	padding: 6px;
 	border-radius: 14px;
-	background:
-		radial-gradient(ellipse at 50% 42%, rgba(75, 255, 165, 0.22), transparent 68%),
-		linear-gradient(180deg, #1c2a24 0%, #141c1a 100%);
+	background: var(--device-well-bg);
 }
 body.home .work-media img {
 	display: block;
@@ -1832,6 +1840,7 @@ body.home .work-media img {
 	aspect-ratio: 1600 / 1000;
 	object-fit: contain;
 	border-radius: 14px;
+	background: transparent;
 }
 body.home .work-link {
 	display: inline-flex;

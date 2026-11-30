@@ -58,6 +58,7 @@ def all_projects() -> tuple[dict, ...]:
         {"slug": "callcatch", "url": callcatch_url()},
         {"slug": "rogueriverlabs", "url": "https://rogueriverlabs.dev/"},
         {"slug": "drawbridge", "url": drawbridge_url()},
+        {"slug": "castlog-mcp", "url": "https://anthonys1760.github.io/CastLog-mcp/"},
     )
 
 # Above-the-fold viewports. The composed canvas is identical for every project.
