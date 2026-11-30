@@ -33,7 +33,41 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
+      - name: Skip if today's slot is filled
+        id: slot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          today=$(date -u +%F)
+          if jq -e --arg d "$today" 'any(.[]; .dateISO == $d)' blog/data/posts.json >/dev/null; then
+            echo "filled=true" >> "$GITHUB_OUTPUT"
+            echo "gh-pages already has a post dated $today"
+            {
+              echo "## Weekly blog draft skipped"
+              echo
+              echo "A post dated \`$today\` is already on gh-pages."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          while IFS=$'\t' read -r num ref; do
+            [ -z "${num:-}" ] && continue
+            json=$(gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/blog/data/posts.json?ref=${ref}" 2>/dev/null || true)
+            if printf '%s' "$json" | jq -e --arg d "$today" 'any(.[]; .dateISO == $d)' >/dev/null 2>&1; then
+              echo "filled=true" >> "$GITHUB_OUTPUT"
+              echo "Open PR #$num already drafts $today"
+              {
+                echo "## Weekly blog draft skipped"
+                echo
+                echo "Open pull request #$num already has a post dated \`$today\`."
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done < <(gh pr list --repo "$GITHUB_REPOSITORY" --base gh-pages --state open --limit 50 --json number,headRefName --jq '.[] | [.number, .headRefName] | @tsv')
+          echo "filled=false" >> "$GITHUB_OUTPUT"
+
       - name: Generate blog post
+        if: steps.slot.outputs.filled != 'true'
         env:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -51,6 +85,7 @@ jobs:
           node scripts/generate-blog-post.mjs
 
       - name: Open pull request
+        if: steps.slot.outputs.filled != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
