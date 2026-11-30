@@ -2570,3 +2570,33 @@ function updateEntity<T extends DomainEntity<string>>(
 These patterns aren't theoretical—they're born from pain points in real production systems. The initial investment in setting up branded types, validation layers, and proper module boundaries pays dividends as your team and codebase scale. TypeScript's type system is powerful enough to encode your business rules and prevent entire classes of bugs, but only if you use it strategically. Start with these patterns early, and your future self will thank you when you're refactoring a feature that touches 50 files across 10 teams.
 
 Related reading: choices the team will have to defend belong in Architecture Decision Records. Changing the code while features still ship is The Art of Incremental Refactoring.
+
+# Put a Gateway in Front of MCP Tools
+URL: https://anthonysdigital.net/blog/posts/put-a-gateway-in-front-of-mcp-tools.html
+Date: 2026-11-30
+
+mail__send is the call I do not want an agent to fire because a note told it to. The note is data. The send is a side effect. Those two should not share a trust boundary.
+
+I built Drawbridge so they do not. The agent connects to it over stdio. Drawbridge connects to the upstream MCP servers I list. The client sees one namespaced catalog: notes__read, mail__send. A call Drawbridge has not allowed is not forwarded.
+
+Drawbridge is an open-source MCP security gateway, Apache-2.0, written in TypeScript. The repo is public. The GitHub Pages site is the v0.2 landing and audit replay that is on main.
+
+Figure: Sequence diagram. An agent sends tools/call notes__read to Drawbridge. Drawbridge wraps the result and taints the session, then forwards the read to the MCP servers. The agent then sends tools/call mail__send. Drawbridge holds that call for a person and does not forward it.
+
+Policy before the forward
+
+I do not want the model to be the policy engine. Drawbridge loads drawbridge.yaml, checks it with Zod, and refuses to start if the file is invalid. Rules are first-match-wins, in file order. defaults.action is deny when that section is omitted.
+
+For tools/call the order is: split upstream__tool, run PolicyEngine.preCall, append an intent record and fsync it, then forward. If that write fails, the call is denied and nothing is forwarded. After the upstream returns, postResult runs and an outcome record is appended with a resultHash. If that write fails, the client gets an error and not the payload.
+
+A tool result from an untrusted upstream taints the session, and so does a scanner hit. The demo scanner runs in wrap mode: a hit string comes back between <<untrusted>> and <<end untrusted>>, and the session is marked tainted.
+
+A person for the send
+
+Approvals are once-only. A person approves or denies that one call from elicitation, drawbridge approvals, or the local dashboard. High-risk outbound tools skip in-client elicitation and wait on the dashboard or the CLI.
+
+A log you can show later
+
+Each audit line is hash = sha256(prevHash + canonicalJson). audit verify exits 0 when every line's hash matches its contents and its prevHash matches the previous line.
+
+If you are wiring an agent to MCP servers, put a process you own between them. Clone https://github.com/anthonys1760/drawbridge, run pnpm install, pnpm build, and pnpm demo, or open the replay on https://anthonys1760.github.io/drawbridge. A star on the repo helps other people find it.
