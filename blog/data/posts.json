@@ -1,5 +1,45 @@
 [
   {
+    "slug": "retrieved-mail-stays-a-data-column",
+    "title": "Retrieved Mail Stays a Data Column",
+    "excerpt": "A support reply job may read customer mail. The body stays a data column and cannot choose a tool, a recipient, or a send.",
+    "category": "AI",
+    "readTime": "6 min",
+    "date": "December 1, 2026",
+    "dateISO": "2026-12-01",
+    "image": "/blog/images/retrieved-mail-stays-a-data-column.webp",
+    "imageAlt": "A row of electronic ticket gates with status lights in a station hall",
+    "imageWidth": 1600,
+    "imageHeight": 1066,
+    "unsplashId": "1569784210445-990e7e44ccfe",
+    "series": "agent-security",
+    "topicKey": "tool-result-injection",
+    "format": "review",
+    "tags": [
+      "llm",
+      "agents",
+      "appsec"
+    ],
+    "inlineImages": [
+      {
+        "src": "/blog/images/retrieved-mail-stays-a-data-column-fig1.svg",
+        "kind": "diagram",
+        "sha256": "a84327a460c1f888c1bccb88739331ff4ccf7e108b4ab62f885609e8c9b93b3c",
+        "width": 1000,
+        "height": 446,
+        "alt": "A filter diagram for the support reply illustration. A proposed tool name enters the job registry. Only the send tool bound at the start is allowed through to the provider. A refund tool, an unbound connector server, and a customer lookup are refused."
+      },
+      {
+        "src": "/blog/images/retrieved-mail-stays-a-data-column-fig2.svg",
+        "kind": "diagram",
+        "sha256": "77fb7d10322cbc4b64f4d4922cb56b535cf1a9ffc7c0752022a8dc664ac3614d",
+        "width": 1000,
+        "height": 690,
+        "alt": "A sequence diagram of the support reply illustration. The mail store passes a body column to the reply job. The job sends the model a data span and a fixed tool list. The model proposes send arguments. The tool gateway rebuilds those arguments from the ticket, rejects a proposal outside the schema, and records the refusal in the audit log."
+      }
+    ]
+  },
+  {
     "slug": "put-a-gateway-in-front-of-mcp-tools",
     "title": "Put a Gateway in Front of MCP Tools",
     "excerpt": "Drawbridge sits between an agent and its MCP tools. It checks each call, holds a send until a person decides, and writes a hash-chained audit log.",
@@ -34,7 +74,7 @@
         "sha256": "05e6ad3e1ceb0ce3863f4d83627a7c52a0419c29528509548168c58ae99dfb85",
         "width": 1400,
         "height": 876,
-        "alt": "Drawbridge local dashboard holding mail__send for a person. The session is tainted, the recipient is masked as q\u2022\u2022\u2022@outside-sample.example, and Deny and Approve once are shown."
+        "alt": "Drawbridge local dashboard holding mail__send for a person. The session is tainted, the recipient is masked as q•••@outside-sample.example, and Deny and Approve once are shown."
       },
       {
         "src": "/blog/images/put-a-gateway-in-front-of-mcp-tools-fig3.webp",
@@ -425,7 +465,7 @@
   {
     "slug": "nodejs-backend-patterns-and-performance-what-actually-matter",
     "title": "Node.js Backend Patterns and Performance: What Actually Matters in Production",
-    "excerpt": "After scaling Node.js services to millions of requests, here are the patterns and optimizations that moved the needle\u2014and the ones that didn't.",
+    "excerpt": "After scaling Node.js services to millions of requests, here are the patterns and optimizations that moved the needle—and the ones that didn't.",
     "category": "Backend",
     "readTime": "3 min",
     "date": "July 6, 2026",
