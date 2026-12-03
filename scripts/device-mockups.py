@@ -53,9 +53,7 @@ def all_projects() -> tuple[dict, ...]:
     return (
         {"slug": "castlog", "url": "https://castlogapp.com/"},
         {"slug": "nutrilogix", "url": "https://nutrilogix-ai.com/"},
-        # VoiceLift's portfolio card is a Direction A (Volt Precision) four-phone
-        # app showcase, not a live-site device capture. Do not overwrite
-        # images/projects/voicelift-devices.{png,webp,avif} from voicelift.app.
+        {"slug": "voicelift", "url": "https://voicelift.app/"},
         {"slug": "callcatch", "url": callcatch_url()},
         {"slug": "rogueriverlabs", "url": "https://rogueriverlabs.dev/"},
         {"slug": "drawbridge", "url": drawbridge_url()},
