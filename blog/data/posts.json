@@ -1,5 +1,45 @@
 [
   {
+    "slug": "credentials-stay-out-of-the-prompt",
+    "title": "Credentials Stay Out of the Prompt",
+    "excerpt": "Reviewer checklist for one tool path: the model names the action, and the server attaches the signed-in caller's credential only after approval.",
+    "category": "AI",
+    "readTime": "6 min",
+    "date": "December 4, 2026",
+    "dateISO": "2026-12-04",
+    "image": "/blog/images/credentials-stay-out-of-the-prompt.webp",
+    "imageAlt": "A ring of old black skeleton keys hanging on a wooden wall",
+    "imageWidth": 1600,
+    "imageHeight": 1068,
+    "unsplashId": "1550527882-b71dea5f8089",
+    "series": "agent-security",
+    "topicKey": "agent-credential-handling",
+    "format": "checklist",
+    "tags": [
+      "llm",
+      "agents",
+      "secrets"
+    ],
+    "inlineImages": [
+      {
+        "src": "/blog/images/credentials-stay-out-of-the-prompt-fig1.svg",
+        "kind": "diagram",
+        "sha256": "9546d974a30f68bd9d96d2e7d080e55590d1b44e862ba496d6857b95ede6ffc6",
+        "width": 1000,
+        "height": 764,
+        "alt": "The model asks the app server to create an event by name, the approval queue accepts the write, and the token broker attaches the signed-in user's OAuth token on a side channel. The tool runtime returns an event id and a status, and a request that sends a bearer token is refused."
+      },
+      {
+        "src": "/blog/images/credentials-stay-out-of-the-prompt-fig2.svg",
+        "kind": "diagram",
+        "sha256": "e920fd86b143b4e3c614c7a10481c166870b82842f5473a34904b38787bf01a6",
+        "width": 1000,
+        "height": 574,
+        "alt": "A redaction gate sits between a tool result and the model context. Event id, public status, and error code pass through, while the OAuth token, refresh token, and auth header are refused."
+      }
+    ]
+  },
+  {
     "slug": "retrieved-mail-stays-a-data-column",
     "title": "Retrieved Mail Stays a Data Column",
     "excerpt": "A support reply job may read customer mail. The body stays a data column and cannot choose a tool, a recipient, or a send.",
