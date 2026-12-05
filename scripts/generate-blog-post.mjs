@@ -281,7 +281,7 @@ const TOPICS = [
     keywords: 'CastLog, voice logging, offline-first, React Native, fishing journal, shipped app',
     facts: [
       'Anthony built CastLog as a solo founder and engineer. It is a voice-first, offline, private-first fishing journal.',
-      'CastLog is live on the iOS App Store, and an Android test is open.',
+      'CastLog is live on the iOS App Store. Android is in internal testing.',
       'The public site says you can log a catch in 3 taps or by voice, including with no signal, and that the app is built for wet hands.',
       'The logging flow on the site is: say the species, CastLog attaches lake, weather, and moon phase, then the angler confirms and logs. The site uses "Largemouth bass" as a species example. Do not name a real lake.',
       'Voice captures save locally and sync when the phone is back in range.',
@@ -368,7 +368,7 @@ const TOPICS = [
     keywords: 'CastLog, private by default, fishing spots, data export, privacy policy, shipped app',
     facts: [
       'Anthony built CastLog as a solo founder and engineer. It is a fishing journal that is private by default.',
-      'CastLog is live on the iOS App Store, and an Android test is open.',
+      'CastLog is live on the iOS App Store. Android is in internal testing.',
       'The site and privacy policy say there is no public social feed. Spots and locations the angler saves are private to their account by default and are not shared with other users or shown publicly.',
       'CastLog does not sell personal data and does not run a third-party advertising network in the app.',
       'Location is stored when the angler chooses to attach it to a catch or a spot. The angler controls that choice and the device location permission. Do not include real coordinates or real lake names.',
@@ -2438,7 +2438,7 @@ function buildPostHtml(post) {
   <meta property="og:title" content="${escapeHtml(seoTitle)}">
   <meta property="og:description" content="${escapeHtml(seoDescription)}">
   <meta property="og:image" content="${shareImage}">
-  <meta property="og:site_name" content="Anthony Smith — Senior Software Engineer">
+  <meta property="og:site_name" content="Anthony Smith — Principal Full Stack Engineer">
   <meta property="article:published_time" content="${post.dateISO}">
   <meta property="article:author" content="Anthony Smith">
   <meta property="article:section" content="${escapeHtml(post.category)}">

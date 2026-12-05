@@ -210,8 +210,8 @@ body.home .trust-split .trust-val a:is(:link, :visited, :hover, :focus, :focus-v
 body.home .trust-split .trust-val a:is(:hover, :focus, :focus-visible) {
 	color: #d9ffe9;
 }
-/* The value column is ~300px beside the chat bubble. Keep "Android open beta"
-   on its own line so the phrase stays together. Under 900px the row is full
+/* The value column is ~300px beside the chat bubble. Keep store availability
+   phrases on their own line so they stay together. Under 900px the row is full
    width and the separator stays inline. */
 @media (min-width: 900px) {
 	body.home .trust-split .trust-val .trust-more {
