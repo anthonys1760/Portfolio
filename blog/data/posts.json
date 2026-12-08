@@ -1,5 +1,45 @@
 [
   {
+    "slug": "the-connector-is-outside-code",
+    "title": "The Connector Is Outside Code",
+    "excerpt": "An MCP server is code from someone else. Pin the install, scope what it can reach, and never forward a user token it was not issued for.",
+    "category": "AI",
+    "readTime": "6 min",
+    "date": "December 8, 2026",
+    "dateISO": "2026-12-08",
+    "image": "/blog/images/the-connector-is-outside-code.webp",
+    "imageAlt": "A row of metal toggle switches, each with its own label, on a brushed steel plate",
+    "imageWidth": 1600,
+    "imageHeight": 1068,
+    "unsplashId": "1771065999830-8b6762df3354",
+    "series": "agent-security",
+    "topicKey": "mcp-server-trust",
+    "format": "walkthrough",
+    "tags": [
+      "llm",
+      "agents",
+      "mcp"
+    ],
+    "inlineImages": [
+      {
+        "src": "/blog/images/the-connector-is-outside-code-fig1.svg",
+        "kind": "diagram",
+        "sha256": "8218eb7f88f99bb028d8c092856fbab385d0a9d981229481c57e623b4f2fa392",
+        "width": 1000,
+        "height": 690,
+        "alt": "An assistant proposes a project tool call to the token broker, which reads the registry and refuses to forward the user session token. The broker sends only a token issued for that MCP server, and the audit log records the pin, audience, and result."
+      },
+      {
+        "src": "/blog/images/the-connector-is-outside-code-fig2.svg",
+        "kind": "diagram",
+        "sha256": "2acdbac99295a8659a43eced713de31fde65eb928cfcd42c2fd9b8b4ec98c220",
+        "width": 1000,
+        "height": 510,
+        "alt": "Proposed calls reach an MCP server only through a token broker. A pinned grant with a matching audience and a scoped server token are allowed. The user session token, an unpinned connector, and a resource outside the grant are refused."
+      }
+    ]
+  },
+  {
     "slug": "retrieved-mail-stays-a-data-column",
     "title": "Retrieved Mail Stays a Data Column",
     "excerpt": "A support reply job may read customer mail. The body stays a data column and cannot choose a tool, a recipient, or a send.",

@@ -222,4 +222,10 @@
 		<changefreq>never</changefreq>
 		<priority>0.7</priority>
 	</url>
+	<url>
+		<loc>https://anthonysdigital.net/blog/posts/the-connector-is-outside-code.html</loc>
+		<lastmod>2026-12-08</lastmod>
+		<changefreq>never</changefreq>
+		<priority>0.7</priority>
+	</url>
 </urlset>
