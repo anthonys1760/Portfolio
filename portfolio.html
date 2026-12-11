@@ -191,7 +191,7 @@
             "@type": "SoftwareApplication",
             "name": "VoiceLift",
             "url": "https://voicelift.app/",
-            "description": "Voice-first workout logging. In development; not released. A waitlist is at voicelift.app.",
+            "description": "Voice-first workout logger for iPhone and Apple Watch in TestFlight beta, with a live production remote OAuth 2.1 MCP server.",
             "creator": {
               "@id": "https://anthonysdigital.net/#person"
             }
@@ -457,18 +457,21 @@
 										<img class="app-icon" src="/images/app-icons/voicelift-112.png" srcset="/images/app-icons/voicelift-112.png 2x, /images/app-icons/voicelift-168.png 3x" width="56" height="56" alt="">
 										<h3>VoiceLift</h3>
 									</div>
-									<span class="status-pill"><i></i>In development</span>
-									<p>Voice-first workout logger: say your set and it is logged.</p>
+									<span class="status-pill"><i></i>TestFlight beta · Live MCP server</span>
+									<p>Voice-first workout logger for iPhone and Apple Watch. Paired with a live production remote OAuth 2.1 + Dynamic Client Registration MCP server: nine read-only tools over real workout history, restrictive OAuth RLS isolation, security definer SQL RPCs, and zero service-role keys.</p>
 									<dl class="case-dl">
 										<dt>Problem</dt>
 										<dd>Form loggers break the set. People stop logging mid-workout.</dd>
 										<dt>My role</dt>
-										<dd>Product, voice pipeline, and app. Built solo.</dd>
+										<dd>Product, voice pipeline, iOS/Apple Watch app, and OAuth 2.1 MCP server. Built solo.</dd>
+										<dt>Stack</dt>
+										<dd><span class="tag">React Native</span><span class="tag">Apple Watch</span><span class="tag">MCP</span><span class="tag">OAuth 2.1</span><span class="tag">Supabase</span></dd>
 										<dt>Outcome</dt>
-										<dd>In development; not released. A waitlist is at voicelift.app.</dd>
+										<dd>TestFlight beta for iPhone and Apple Watch. Remote OAuth 2.1 MCP server live in production for Claude, Grok Bot, and any OAuth 2.1 MCP client.</dd>
 									</dl>
 									<div class="row-links">
 										<a class="row-link" href="https://voicelift.app/" target="_blank" rel="noopener">Website<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+										<a class="row-link" href="https://voicelift.app/#assistant" target="_blank" rel="noopener">VoiceLift MCP<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 										<a class="row-link" href="images/diagrams/voicelift-arch.svg">Architecture diagram</a>
 									</div>
 								</article>

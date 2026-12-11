@@ -6,7 +6,7 @@
 
 15+ years building production systems: web, iOS, SaaS, and database work.
 
-Ships React Native and TypeScript apps on Supabase that use the OpenAI, Anthropic, and Gemini APIs, including CastLog (https://castlogapp.com/) and Nutrilogix (https://nutrilogix-ai.com/). VoiceLift (https://voicelift.app/) is in development; not released; waitlist at voicelift.app.
+Ships React Native and TypeScript apps on Supabase that use the OpenAI, Anthropic, and Gemini APIs, including CastLog (https://castlogapp.com/) and Nutrilogix (https://nutrilogix-ai.com/). VoiceLift (https://voicelift.app/) is in TestFlight beta for iPhone and Apple Watch, with a live production remote OAuth 2.1 MCP server.
 
 API and application security focus: BOLA, rate limiting, and prompt injection, with OWASP-aligned secure coding. CompTIA PenTest+ certified.
 
@@ -38,7 +38,7 @@ What stack does he use?
 React Native, TypeScript, and Supabase for mobile apps, plus web, iOS, SaaS, and database work. Those apps use the OpenAI, Anthropic, and Gemini APIs. He is Google Ads and Analytics certified, and CompTIA PenTest+ certified.
 
 What products has he shipped?
-He has shipped CastLog, Nutrilogix, and CallCatch. VoiceLift is in development; not released; waitlist at voicelift.app. CallCatch answers from a business's own website and is a Rogue River Labs product. Rogue River Labs builds mobile apps and the APIs behind them, and finds where access checks break.
+He has shipped CastLog, Nutrilogix, and CallCatch. VoiceLift is in TestFlight beta for iPhone and Apple Watch, with a live production remote OAuth 2.1 MCP server. CallCatch answers from a business's own website and is a Rogue River Labs product. Rogue River Labs builds mobile apps and the APIs behind them, and finds where access checks break.
 
 What security experience does he have?
 He focuses on API and application security, including BOLA, rate limiting, and prompt injection, and on OWASP-aligned secure coding. He is CompTIA PenTest+ certified and writes about testing the OWASP API Security Top 10.

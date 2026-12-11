@@ -6,7 +6,7 @@ Knows about application security, API security, the OWASP API Security Top 10, R
 
 ## What I do
 - [What I do](https://anthonysdigital.net/#what-i-do): 15+ years building production systems across web, iOS, SaaS, and databases.
-- Ships React Native and TypeScript mobile apps on Supabase that use the OpenAI, Anthropic, and Gemini APIs, including [CastLog](https://castlogapp.com/) and [Nutrilogix](https://nutrilogix-ai.com/). [VoiceLift](https://voicelift.app/) is in development; not released; waitlist at voicelift.app.
+- Ships React Native and TypeScript mobile apps on Supabase that use the OpenAI, Anthropic, and Gemini APIs, including [CastLog](https://castlogapp.com/) and [Nutrilogix](https://nutrilogix-ai.com/). [VoiceLift](https://voicelift.app/) is in TestFlight beta for iPhone and Apple Watch, with a live production remote OAuth 2.1 MCP server.
 - API and application security focus: BOLA, rate limiting, and prompt injection, with OWASP-aligned secure coding.
 - [CallCatch](https://callcatch-api-neon.vercel.app/) answers from a business's own website, does not invent a price, and turns unanswered questions into leads. [Rogue River Labs](https://rogueriverlabs.dev/) builds mobile apps and the APIs behind them, and finds where access checks break.
 - Open to full-time roles and to contract or freelance work.
@@ -18,7 +18,7 @@ Knows about application security, API security, the OWASP API Security Top 10, R
 - [FAQ](https://anthonysdigital.net/#faq): What kind of work does Anthony Smith do? He has 15+ years building production systems across web, iOS, SaaS, and databases. He ships React Native and TypeScript mobile apps on Supabase that use the OpenAI, Anthropic, and Gemini APIs.
 - Is he open to full-time work or contract work? Both. He is open to full-time roles and to contract or freelance work.
 - What stack does he use? React Native, TypeScript, and Supabase for mobile apps, plus web, iOS, SaaS, and database work. Those apps use the OpenAI, Anthropic, and Gemini APIs. He is Google Ads and Analytics certified, and CompTIA PenTest+ certified.
-- What products has he shipped? He has shipped CastLog, Nutrilogix, and CallCatch. VoiceLift is in development; not released; waitlist at voicelift.app. CallCatch answers from a business's own website and is a Rogue River Labs product. Rogue River Labs builds mobile apps and the APIs behind them, and finds where access checks break.
+- What products has he shipped? He has shipped CastLog, Nutrilogix, and CallCatch. VoiceLift is in TestFlight beta for iPhone and Apple Watch, with a live production remote OAuth 2.1 MCP server. CallCatch answers from a business's own website and is a Rogue River Labs product. Rogue River Labs builds mobile apps and the APIs behind them, and finds where access checks break.
 - What security experience does he have? He focuses on API and application security, including BOLA, rate limiting, and prompt injection, and on OWASP-aligned secure coding. He is CompTIA PenTest+ certified and writes about testing the OWASP API Security Top 10.
 - How do I get in touch? Use the [contact page](https://anthonysdigital.net/contact.html), or email anthony.smith1760@gmail.com.
 
@@ -31,7 +31,7 @@ Knows about application security, API security, the OWASP API Security Top 10, R
 ## Products
 - [CastLog](https://castlogapp.com/): Voice-first fishing journal. Say the catch and it logs the lake, weather, and moon phase, including offline. iOS is on the App Store. Android is in internal testing.
 - [Nutrilogix](https://nutrilogix-ai.com/): AI nutrition tracking. Snap a plate or say what you ate to log calories and macros, and sync workouts from Apple Health. TestFlight internal testing.
-- [VoiceLift](https://voicelift.app/): Voice-first workout logging. In development; not released. A waitlist is at voicelift.app.
+- [VoiceLift](https://voicelift.app/): Voice-first workout logger for iPhone and Apple Watch in TestFlight beta, with a live production remote OAuth 2.1 MCP server.
 - [CallCatch](https://callcatch-api-neon.vercel.app/): Answers from a business's own website, does not invent a price, and turns unanswered questions into leads. A Rogue River Labs product for HVAC, plumbing, and electrical companies.
 - [Drawbridge](https://anthonysdigital.net/projects/drawbridge/): Open-source MCP security gateway. An MCP gateway that treats every tool result as untrusted, and asks you before an agent sends anything out. Apache-2.0. Repo: https://github.com/anthonys1760/drawbridge
 - [Rogue River Labs](https://rogueriverlabs.dev/): Builds mobile apps and the APIs behind them, and finds where access checks break. Founded by Anthony Smith.
