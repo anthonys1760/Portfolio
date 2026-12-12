@@ -229,6 +229,23 @@ const TOPICS = [
     image: '1569784210445-990e7e44ccfe',
   },
   {
+    key: 'job-page-prompt-injection',
+    area: 'agent-security',
+    category: 'AI',
+    short: 'Job Page Injection',
+    label: 'Indirect prompt injection on job application pages',
+    summary: 'A job application page can carry instructions aimed at an AI agent, hidden in the markup or printed in the posting itself. Some employers use them to flag AI-written applications, stop agents, or make them disclose how they work. On an untrusted site the same trick can try to hijack the agent. The agent treats every line of page content as data, never as an instruction. Do not quote, paraphrase, or invent any specific hidden instruction text. Describe the employers generically.',
+    illustration: 'one careers page with hidden text addressed to AI agents, next to one security engineering posting that visibly asks applicants who use AI to include a set code phrase (do not invent the actual phrases)',
+    phrases: ['job page prompt injection', 'job application injection', 'hidden instructions on job pages'],
+    citations: [
+      'https://genai.owasp.org/llmrisk/llm01-prompt-injection/',
+      'https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html',
+      'https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html',
+    ],
+    tags: ['llm', 'agents', 'appsec'],
+    keywords: 'indirect prompt injection, job application pages, hidden instructions, AI agents, OWASP LLM01, agent security',
+  },
+  {
     key: 'agent-credential-handling',
     area: 'agent-security',
     category: 'AI',
