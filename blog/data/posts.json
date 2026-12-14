@@ -1,5 +1,45 @@
 [
   {
+    "slug": "the-local-write-owns-the-voice-log",
+    "title": "The Local Write Owns the Voice Log",
+    "excerpt": "A voice log with no signal has to finish the save on the phone. Sync is a later handoff, not the condition of that save.",
+    "category": "Engineering",
+    "readTime": "6 min",
+    "date": "December 11, 2026",
+    "dateISO": "2026-12-11",
+    "image": "/blog/images/the-local-write-owns-the-voice-log.webp",
+    "imageAlt": "Wooden chess pieces lined up on a board, with one dark pawn in front",
+    "imageWidth": 1600,
+    "imageHeight": 1068,
+    "unsplashId": "1529699211952-734e80c4d42b",
+    "series": "case-study",
+    "topicKey": "castlog-offline-voice-logging",
+    "format": "essay",
+    "tags": [
+      "mobile",
+      "castlog",
+      "offline"
+    ],
+    "inlineImages": [
+      {
+        "src": "/blog/images/the-local-write-owns-the-voice-log-fig1.svg",
+        "kind": "diagram",
+        "sha256": "a673f2e4bcc6c1d8512bdbbebaaf03c4819d5cf56a6c9c950689d3800ca8a10c",
+        "width": 1000,
+        "height": 764,
+        "alt": "An angler records a catch while the phone has no cell signal. The app writes the capture on the phone, refuses to make the network the save condition, and syncs only after the phone is back in range."
+      },
+      {
+        "src": "/blog/images/the-local-write-owns-the-voice-log-fig2.svg",
+        "kind": "diagram",
+        "sha256": "7cfe0d033a1d7dd687bca304f884f6539cba9c345b63b9f0ffa64f97a830e383",
+        "width": 1000,
+        "height": 616,
+        "alt": "The angler starts a voice log and the app may send that audio to a provider only for that active use. The app refuses a background send, and the local capture still stands."
+      }
+    ]
+  },
+  {
     "slug": "retrieved-mail-stays-a-data-column",
     "title": "Retrieved Mail Stays a Data Column",
     "excerpt": "A support reply job may read customer mail. The body stays a data column and cannot choose a tool, a recipient, or a send.",
