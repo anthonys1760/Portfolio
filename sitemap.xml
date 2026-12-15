@@ -222,4 +222,10 @@
 		<changefreq>never</changefreq>
 		<priority>0.7</priority>
 	</url>
+	<url>
+		<loc>https://anthonysdigital.net/blog/posts/credentials-stay-out-of-the-prompt.html</loc>
+		<lastmod>2026-12-04</lastmod>
+		<changefreq>never</changefreq>
+		<priority>0.7</priority>
+	</url>
 </urlset>
