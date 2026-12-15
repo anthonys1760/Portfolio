@@ -1,5 +1,45 @@
 [
   {
+    "slug": "where-tool-call-audit-logs-fail",
+    "title": "Where Tool-Call Audit Logs Fail",
+    "excerpt": "Every agent tool call needs a readable record of who asked, which tool ran, who approved it, and what came back, without a second copy of secrets.",
+    "category": "AI",
+    "readTime": "6 min",
+    "date": "December 15, 2026",
+    "dateISO": "2026-12-15",
+    "image": "/blog/images/where-tool-call-audit-logs-fail.webp",
+    "imageAlt": "Two bullet surveillance cameras mounted on a gray concrete wall",
+    "imageWidth": 1600,
+    "imageHeight": 1068,
+    "unsplashId": "1496368077930-c1e31b4e5b44",
+    "series": "agent-security",
+    "topicKey": "agent-audit-logging",
+    "format": "mistakes",
+    "tags": [
+      "llm",
+      "agents",
+      "logging"
+    ],
+    "inlineImages": [
+      {
+        "src": "/blog/images/where-tool-call-audit-logs-fail-fig1.svg",
+        "kind": "diagram",
+        "sha256": "34190484e679ed96932732de1cb51bbdab0b199fb9dabc17f5a48c6d062ce942",
+        "width": 1000,
+        "height": 690,
+        "alt": "The app gateway checks the approval queue and writes actor, tool, and decision to the audit log. It refuses a model narration as the record, and the log keeps secrets out of the row."
+      },
+      {
+        "src": "/blog/images/where-tool-call-audit-logs-fail-fig2.svg",
+        "kind": "diagram",
+        "sha256": "f013e79c30d151c9f5b4892392e32bac605c04a08c2d9625099ae157f1f255d0",
+        "width": 1000,
+        "height": 574,
+        "alt": "A redaction gate sits between the tool payload and the audit row. It allows actor, tool id, approver, reason code, and a result summary, and it refuses a payment token and a session secret."
+      }
+    ]
+  },
+  {
     "slug": "retrieved-mail-stays-a-data-column",
     "title": "Retrieved Mail Stays a Data Column",
     "excerpt": "A support reply job may read customer mail. The body stays a data column and cannot choose a tool, a recipient, or a send.",
