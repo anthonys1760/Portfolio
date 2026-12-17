@@ -40,6 +40,86 @@
     ]
   },
   {
+    "slug": "the-connector-is-outside-code",
+    "title": "The Connector Is Outside Code",
+    "excerpt": "An MCP server is code from someone else. Pin the install, scope what it can reach, and never forward a user token it was not issued for.",
+    "category": "AI",
+    "readTime": "6 min",
+    "date": "December 8, 2026",
+    "dateISO": "2026-12-08",
+    "image": "/blog/images/the-connector-is-outside-code.webp",
+    "imageAlt": "A row of metal toggle switches, each with its own label, on a brushed steel plate",
+    "imageWidth": 1600,
+    "imageHeight": 1068,
+    "unsplashId": "1771065999830-8b6762df3354",
+    "series": "agent-security",
+    "topicKey": "mcp-server-trust",
+    "format": "walkthrough",
+    "tags": [
+      "llm",
+      "agents",
+      "mcp"
+    ],
+    "inlineImages": [
+      {
+        "src": "/blog/images/the-connector-is-outside-code-fig1.svg",
+        "kind": "diagram",
+        "sha256": "8218eb7f88f99bb028d8c092856fbab385d0a9d981229481c57e623b4f2fa392",
+        "width": 1000,
+        "height": 690,
+        "alt": "An assistant proposes a project tool call to the token broker, which reads the registry and refuses to forward the user session token. The broker sends only a token issued for that MCP server, and the audit log records the pin, audience, and result."
+      },
+      {
+        "src": "/blog/images/the-connector-is-outside-code-fig2.svg",
+        "kind": "diagram",
+        "sha256": "2acdbac99295a8659a43eced713de31fde65eb928cfcd42c2fd9b8b4ec98c220",
+        "width": 1000,
+        "height": 510,
+        "alt": "Proposed calls reach an MCP server only through a token broker. A pinned grant with a matching audience and a scoped server token are allowed. The user session token, an unpinned connector, and a resource outside the grant are refused."
+      }
+    ]
+  },
+  {
+    "slug": "credentials-stay-out-of-the-prompt",
+    "title": "Credentials Stay Out of the Prompt",
+    "excerpt": "Reviewer checklist for one tool path: the model names the action, and the server attaches the signed-in caller's credential only after approval.",
+    "category": "AI",
+    "readTime": "6 min",
+    "date": "December 4, 2026",
+    "dateISO": "2026-12-04",
+    "image": "/blog/images/credentials-stay-out-of-the-prompt.webp",
+    "imageAlt": "A ring of old black skeleton keys hanging on a wooden wall",
+    "imageWidth": 1600,
+    "imageHeight": 1068,
+    "unsplashId": "1550527882-b71dea5f8089",
+    "series": "agent-security",
+    "topicKey": "agent-credential-handling",
+    "format": "checklist",
+    "tags": [
+      "llm",
+      "agents",
+      "secrets"
+    ],
+    "inlineImages": [
+      {
+        "src": "/blog/images/credentials-stay-out-of-the-prompt-fig1.svg",
+        "kind": "diagram",
+        "sha256": "9546d974a30f68bd9d96d2e7d080e55590d1b44e862ba496d6857b95ede6ffc6",
+        "width": 1000,
+        "height": 764,
+        "alt": "The model asks the app server to create an event by name, the approval queue accepts the write, and the token broker attaches the signed-in user's OAuth token on a side channel. The tool runtime returns an event id and a status, and a request that sends a bearer token is refused."
+      },
+      {
+        "src": "/blog/images/credentials-stay-out-of-the-prompt-fig2.svg",
+        "kind": "diagram",
+        "sha256": "e920fd86b143b4e3c614c7a10481c166870b82842f5473a34904b38787bf01a6",
+        "width": 1000,
+        "height": 574,
+        "alt": "A redaction gate sits between a tool result and the model context. Event id, public status, and error code pass through, while the OAuth token, refresh token, and auth header are refused."
+      }
+    ]
+  },
+  {
     "slug": "retrieved-mail-stays-a-data-column",
     "title": "Retrieved Mail Stays a Data Column",
     "excerpt": "A support reply job may read customer mail. The body stays a data column and cannot choose a tool, a recipient, or a send.",

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <!-- Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function loadGoogleTagManager() {
+      if (window.__gtmLoaded) return;
+      window.__gtmLoaded = true;
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-52FVS76');
+    }
+    window.addEventListener('load', loadGoogleTagManager, { once: true });
+  </script>
+  <!-- End Google Tag Manager -->
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An MCP server is code from someone else. Pin the install, scope what it can reach, and never forward a user token it was not issued for.">
+  <meta name="keywords" content="mcp, connectors, token broker, package pin, tool registry, audience check, agent security, audit log, approval queue">
+  <meta name="author" content="Anthony Smith">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anthonysdigital.net/blog/posts/the-connector-is-outside-code.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://anthonysdigital.net/blog/posts/the-connector-is-outside-code.html">
+  <meta property="og:title" content="The Connector Is Outside Code — Anthony Smith">
+  <meta property="og:description" content="An MCP server is code from someone else. Pin the install, scope what it can reach, and never forward a user token it was not issued for.">
+  <meta property="og:image" content="https://anthonysdigital.net/blog/images/the-connector-is-outside-code.webp">
+  <meta property="og:site_name" content="Anthony Smith — Principal Full Stack Engineer">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:author" content="Anthony Smith">
+  <meta property="article:section" content="AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@anthonys1760">
+  <meta name="twitter:title" content="The Connector Is Outside Code — Anthony Smith">
+  <meta name="twitter:description" content="An MCP server is code from someone else. Pin the install, scope what it can reach, and never forward a user token it was not issued for.">
+  <meta name="twitter:image" content="https://anthonysdigital.net/blog/images/the-connector-is-outside-code.webp">
+
+  <title>The Connector Is Outside Code — Anthony Smith</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/blog/images/the-connector-is-outside-code.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/css/basic.css?v=20261128h">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/animate.css">
+  <link rel="stylesheet" href="/css/fontawesome.css">
+  <link rel="stylesheet" href="/css/brands.css">
+  <link rel="stylesheet" href="/css/solid.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
+  <link rel="stylesheet" href="/css/hero-theme.css?v=20261128k">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#4bffa5">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://anthonysdigital.net/blog/posts/the-connector-is-outside-code.html"
+    },
+    "headline": "The Connector Is Outside Code",
+    "description": "An MCP server is code from someone else. Pin the install, scope what it can reach, and never forward a user token it was not issued for.",
+    "keywords": "mcp, connectors, token broker, package pin, tool registry, audience check, agent security, audit log, approval queue",
+    "articleSection": "AI",
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://anthonysdigital.net/blog/images/the-connector-is-outside-code.webp"
+    },
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": {
+      "@id": "https://anthonysdigital.net/#person"
+    },
+    "publisher": {
+      "@id": "https://anthonysdigital.net/#person"
+    },
+    "url": "https://anthonysdigital.net/blog/posts/the-connector-is-outside-code.html",
+    "isPartOf": {
+      "@type": "Blog",
+      "name": "Anthony Smith — Field Notes",
+      "url": "https://anthonysdigital.net/blog/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anthonysdigital.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Field Notes",
+      "item": "https://anthonysdigital.net/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The Connector Is Outside Code",
+      "item": "https://anthonysdigital.net/blog/posts/the-connector-is-outside-code.html"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .post-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 150px 24px 100px;
+    }
+    .post-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      margin-bottom: 40px;
+      transition: color 0.2s;
+    }
+    .post-back:hover { color: #4bffa5; }
+    .post-header { margin-bottom: 40px; }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .post-category {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4bffa5;
+      background: rgba(75,255,165,0.1);
+      border: 1px solid rgba(75,255,165,0.25);
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+    .post-read, .post-date {
+      font-size: 12px;
+      color: rgba(255,255,255,0.62);
+    }
+    .post-title {
+      font-size: clamp(30px, 4vw, 40px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin: 0 0 20px;
+    }
+    .post-hero-img {
+      width: 100%;
+      height: auto;
+      background: #111;
+      border-radius: 12px;
+      margin-bottom: 48px;
+      max-height: 420px;
+      object-fit: cover;
+    }
+    .post-byline {
+      margin: -4px 0 18px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .post-byline time { color: rgba(255,255,255,0.62); }
+    .post-tldr {
+      margin: 0 0 28px;
+      padding: 12px 16px;
+      border-left: 3px solid #4bffa5;
+      background: rgba(75,255,165,0.07);
+      border-radius: 0 8px 8px 0;
+      color: rgba(255,255,255,0.86);
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+    .post-author,
+    .post-cta {
+      margin-top: 48px;
+      padding: 18px 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+    }
+    .post-author p,
+    .post-cta p {
+      margin: 0;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+    .post-author a,
+    .post-cta a { color: #4bffa5; text-decoration: none; }
+    .post-author a:hover,
+    .post-cta a:hover { text-decoration: underline; }
+    .post-body h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 40px 0 14px;
+    }
+    .post-body p {
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+    .post-body ul, .post-body ol {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      padding-left: 20px;
+      margin-bottom: 18px;
+    }
+    .post-body li { margin-bottom: 6px; }
+    .post-body ol li { padding-left: 4px; }
+    .post-body ol li::marker { color: #4bffa5; font-weight: 600; }
+    .post-body pre {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 20px 22px;
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre;
+      box-sizing: border-box;
+      margin: 24px 0;
+    }
+    .post-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.875rem;
+      color: #4bffa5;
+    }
+    .post-body pre code {
+      display: block;
+      white-space: pre;
+      overflow-wrap: normal;
+      word-wrap: normal;
+      color: #e6edf3;
+      background: transparent;
+    }
+    .post-body p code, .post-body li code {
+      background: rgba(75,255,165,0.08);
+      border: 1px solid rgba(75,255,165,0.15);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.875em;
+    }
+    .post-callout {
+      background: rgba(75,255,165,0.07);
+      border-left: 3px solid #4bffa5;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .post-figure {
+      margin: 32px 0;
+    }
+    .post-figure a { display: block; }
+    .post-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #14111f;
+    }
+    .post-figure figcaption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.62);
+      text-align: center;
+    }
+    .post-footer-nav {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    .post-footer-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #4bffa5;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .post-footer-nav a:hover { opacity: 0.75; }
+    @media (max-width: 600px) {
+      .post-title { font-size: clamp(30px, 4vw, 40px); }
+      .post-wrap { padding: 130px 18px 80px; }
+      .post-body pre { padding: 12px; }
+      .post-body pre code { font-size: 13px; }
+    }
+  </style>
+<link rel="stylesheet" href="/css/review-fixes.css?v=20261128h">
+</head>
+
+<body class="hero-themed">
+  <a class="skip" href="#main">Skip to content</a>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52FVS76" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="centrize full-width">
+      <div class="vertical-center">
+        <div class="spinner">
+          <div class="double-bounce1"></div>
+          <div class="double-bounce2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-page background (outside container to avoid clipping) -->
+  <div style="position:fixed;inset:0;z-index:0;pointer-events:none;">
+    <div class="hero-gradient-bg"></div>
+  </div>
+
+  <div class="container" style="position:relative;z-index:1;min-height:100vh;background:transparent;">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="head-top">
+        <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+        <div class="logo hover-masks-logo">
+          <a href="/index.html">
+            <span class="mask-lnk">Anthony <strong>Smith</strong></span>
+          </a>
+        </div>
+        <div class="top-menu hover-masks">
+          <div class="top-menu-nav">
+            <div class="menu-topmenu-container">
+              <ul class="menu">
+                <li class="menu-item"><a href="/index.html">Home</a></li>
+                <li class="menu-item"><a href="/about.html">About</a></li>
+                <li class="menu-item"><a href="/portfolio.html">Portfolio</a></li>
+                <li class="menu-item current-menu-item"><a href="/blog/" aria-current="page">Field Notes</a></li>
+                <li class="menu-item"><a href="/contact.html">Contact</a></li>
+              </ul>
+            </div>
+            <div class="top-menu-social" aria-label="Social links">
+              <a class="top-menu-social-link" href="https://github.com/anthonys1760?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub">
+                <span class="icon fab fa-github"></span><span class="label">GitHub</span>
+              </a>
+              <a class="top-menu-social-link" href="mailto:anthony.smith1760@gmail.com" aria-label="Email">
+                <span class="icon fas fa-envelope"></span><span class="label">Email</span>
+              </a>
+              <a class="top-menu-social-link" href="https://www.linkedin.com/in/anthony-smith-b1085389" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <span class="icon fab fa-linkedin"></span><span class="label">LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrapper" id="main">
+
+      <!-- Post Content -->
+      <article class="post-wrap">
+
+        <a href="/blog/" class="post-back">&larr; All posts</a>
+
+        <header class="post-header">
+          <div class="post-meta">
+            <span class="post-category">AI</span>
+            <span class="post-read">6 min read</span>
+          </div>
+          <h1 class="post-title">The Connector Is Outside Code</h1>
+          <p class="post-byline">By Anthony Smith · <time datetime="2026-12-08">December 8, 2026</time></p>
+          <p class="post-tldr"><strong>TL;DR:</strong> An MCP server is code from someone else.</p>
+        </header>
+
+        <img class="post-hero-img" src="/blog/images/the-connector-is-outside-code.webp" alt="A row of metal toggle switches, each with its own label, on a brushed steel plate" width="1600" height="1068" fetchpriority="high">
+
+        <div class="post-body">
+          <p>A package pin and a token audience check get treated as one approval. The package pin records installed code, and the token audience check decides which credential that code may receive. One can be true while the other fails. A pinned project server still must not receive a user token minted for your app.</p>
+
+<p>An MCP server or connector is code and data from someone else. Adding it to an assistant does not make it your code. In this illustration, an assistant gains a third-party MCP server for project management. Your app still owns the tool registry, the approval queue, the token broker, the sandbox, and the audit log. The model does not set those boundaries.</p>
+
+<h2>Record the pin before the server can run</h2>
+
+<p>The registry is a table the application owns. The model does not edit it at runtime. Each row holds the fields the broker reads before any tool call. A floating tag, a missing digest, or a server the approval queue never accepted means the row is not callable. Install approval and the later token grant stay in different columns so a reviewer can see both.</p>
+
+<ul><li><strong>Package pin:</strong> an exact version or content digest, never a floating tag.</li><li><strong>Allowed resources:</strong> the only tool names this server may invoke.</li><li><strong>Token audience:</strong> the audience a credential must carry for this server.</li><li><strong>Network scope:</strong> the single host the sandbox may open.</li><li><strong>Approval state:</strong> pending until a person accepts the pin.</li></ul>
+
+<h2>The broker keeps the user token</h2>
+
+<p>The technique is a token broker on every MCP call. The assistant proposes a tool. The broker loads the registry row and checks three fields before it opens a socket. The pin must be set. The resource must sit on the allowlist. A token issued for that server's audience must already exist in a separate field. The user session token is not a candidate for that field. The <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices">MCP security best practices</a> cover token passthrough. The broker does not treat that as advice to the model. It refuses the call in code when the outbound value is the user session token or was not issued for this server.</p>
+
+<p>The function below is an illustration of that check.</p>
+
+<pre><code class="language-typescript">type ServerGrant = {
+  serverId: string;
+  packagePin: string;
+  audience: string;
+  resources: string[];
+};
+
+function tokenForCall(
+  grant: ServerGrant,
+  userSessionToken: string,
+  serverToken: { aud: string; raw: string } | null,
+  resource: string
+) {
+  if (grant.packagePin.length === 0) {
+    throw new Error("refused: connector is not pinned");
+  }
+  if (!serverToken || serverToken.aud !== grant.audience) {
+    throw new Error("refused: no token issued for this server");
+  }
+  if (serverToken.raw === userSessionToken) {
+    throw new Error("refused: user token is not forwarded");
+  }
+  if (!grant.resources.includes(resource)) {
+    throw new Error("refused: resource is outside server scope");
+  }
+  return {
+    serverId: grant.serverId,
+    aud: grant.audience,
+    resource,
+    token: serverToken.raw
+  };
+}</code></pre>
+
+<p>The function refuses an empty pin, so an unpinned connector gets no credential. It refuses a missing server token and a token whose audience does not match the grant. It refuses the call when the server token value equals the user session token. It refuses a resource that is not on the grant list. The return includes the server token only after those checks. The user session token is compared and never returned.</p>
+
+<div class="post-callout">Keep the user session token and the server token in separate fields. A review should fail if an MCP client is constructed with the session token.</div>
+
+<figure class="post-figure"><a href="/blog/images/the-connector-is-outside-code-fig1.svg"><img src="/blog/images/the-connector-is-outside-code-fig1.svg" alt="An assistant proposes a project tool call to the token broker, which reads the registry and refuses to forward the user session token. The broker sends only a token issued for that MCP server, and the audit log records the pin, audience, and result." width="1000" height="690" loading="lazy" decoding="async"></a><figcaption>Illustration: an assistant with a project-management MCP server, and a broker that refuses to forward the user token.</figcaption></figure>
+
+<h2>Build the check this week</h2>
+
+<ol><li>Add <code>packagePin</code>, <code>audience</code>, and <code>resources</code> to the tool registry schema.</li><li>Send every MCP invocation through one broker function that reads those fields.</li><li>Store the user session token outside the object the broker is allowed to send.</li><li>On refusal, write an audit row with server id, pin, audience, and resource.</li><li>Leave the server pending in the approval queue until a person accepts the pin.</li></ol>
+
+<p>That broker is a control a team can land this week. The sandbox still limits the host. The renderer still treats tool output as data, not as instructions. Those checks matter, and they do not replace the pin or the audience. If the registry row is missing, the call does not start.</p>
+
+<h2>What review refuses to merge</h2>
+
+<ul><li>A connector added with a floating tag or with no digest.</li><li>A handler that copies the session token onto the MCP request.</li><li>An allowlist filled from tool text the server returned.</li><li>A branch where the model supplies a server id absent from the registry.</li><li>A refusal path with no audit event.</li></ul>
+
+<p>Pin what you install. Scope what each server can reach. Never pass a user token through to a server it was not issued for. The registry stores the pin and the scope. The broker enforces both before any socket opens. The assistant in the illustration can use the project server only inside those fields.</p>
+
+<figure class="post-figure"><a href="/blog/images/the-connector-is-outside-code-fig2.svg"><img src="/blog/images/the-connector-is-outside-code-fig2.svg" alt="Proposed calls reach an MCP server only through a token broker. A pinned grant with a matching audience and a scoped server token are allowed. The user session token, an unpinned connector, and a resource outside the grant are refused." width="1000" height="510" loading="lazy" decoding="async"></a><figcaption>Illustration: pinned, in-scope calls pass the broker. A user token, an unpinned connector, and an out-of-scope resource do not.</figcaption></figure>
+        </div>
+
+        <aside class="post-cta" aria-label="Get in touch">
+          <p><strong>Want to work together?</strong> I am open to full-time roles and to contract or freelance work. <a href="/contact.html#contact-form">Get in touch</a> about a role or a project.</p>
+        </aside>
+
+        <nav class="post-footer-nav">
+          <a href="/blog/">&larr; Back to all posts</a>
+        </nav>
+
+      </article>
+
+      <!-- Footer -->
+      <footer class="footer" style="position:relative;z-index:2;">
+        <div class="copy"></div>
+        <div class="soc-box">
+          <div class="follow-label">Follow Me</div>
+          <div class="soc">
+            <a target="_blank" rel="noopener" href="https://github.com/anthonys1760?tab=repositories" aria-label="GitHub">
+              <span class="icon fab fa-github"></span>
+            </a>
+            <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/anthony-smith-b1085389" aria-label="LinkedIn">
+              <span class="icon fab fa-linkedin"></span>
+            </a>
+          </div>
+        </div>
+        <div class="clear"></div>
+      </footer>
+
+      <div class="lines">
+        <div class="line-col"></div><div class="line-col"></div><div class="line-col"></div>
+        <div class="line-col"></div><div class="line-col"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/jquery.min.js"></script>
+  <script src="/js/highlight.min.js"></script>
+  <script src="/js/highlight-http.min.js"></script>
+  <script src="/js/highlight-blog.js"></script>
+  <script src="/js/scripts.js?v=20261128h"></script>
+  <script src="/js/enhancements.js?v=20261128l"></script>
+
+<script
+  src="https://callcatch-api-neon.vercel.app/widget.js"
+  data-client="portfolio"
+  data-api="https://callcatch-api-neon.vercel.app"
+  data-theme="dark"
+  data-color="#4bffa5"
+  data-accent-ink="#071a10"
+  data-launcher="circle"
+  data-name="Anthony Smith"
+  data-greeting="Hi — ask me about Anthony's work, his products, or whether he's open to a role."
+  data-note="Answers come from Anthony's approved information."
+  data-fallback="Sorry — I can't reach the assistant right now. Please try again in a moment."
+  defer
+></script>
+</body>
+</html>
