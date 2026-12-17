@@ -1,5 +1,45 @@
 [
   {
+    "slug": "the-reply-renderer-checks-every-host",
+    "title": "The Reply Renderer Checks Every Host",
+    "excerpt": "The assistant_markdown field can become a link or image request to a host the user never chose. Allowlist hosts and encode before render.",
+    "category": "AI",
+    "readTime": "6 min",
+    "date": "December 17, 2026",
+    "dateISO": "2026-12-17",
+    "image": "/blog/images/the-reply-renderer-checks-every-host.webp",
+    "imageAlt": "A closed blue steel door with a heavy lock and latch",
+    "imageWidth": 1600,
+    "imageHeight": 1068,
+    "unsplashId": "1768720407298-1b24a0f6749d",
+    "series": "agent-security",
+    "topicKey": "agent-output-exfiltration",
+    "format": "explainer",
+    "tags": [
+      "llm",
+      "agents",
+      "appsec"
+    ],
+    "inlineImages": [
+      {
+        "src": "/blog/images/the-reply-renderer-checks-every-host-fig1.svg",
+        "kind": "diagram",
+        "sha256": "b0130d63f775180a1442d9a2675c790f72b04d0c34216cf305706126ab0c5840",
+        "width": 1000,
+        "height": 616,
+        "alt": "The chat route sends assistant markdown to the renderer. The renderer submits each host to the allowlist, the allowlist refuses an unknown host, and the chat pane receives encoded text."
+      },
+      {
+        "src": "/blog/images/the-reply-renderer-checks-every-host-fig2.svg",
+        "kind": "diagram",
+        "sha256": "3824ab977446af54fed1186791891e5d8fb6aa1d105d82accea75dbfe872d4e5",
+        "width": 1000,
+        "height": 510,
+        "alt": "Reply markdown passes through a host allowlist before the chat pane. Docs and asset hosts on the list are allowed. An image on another host, a non-https URL, and a URL with a username are refused."
+      }
+    ]
+  },
+  {
     "slug": "where-tool-call-audit-logs-fail",
     "title": "Where Tool-Call Audit Logs Fail",
     "excerpt": "Every agent tool call needs a readable record of who asked, which tool ran, who approved it, and what came back, without a second copy of secrets.",
