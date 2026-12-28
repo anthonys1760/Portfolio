@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <!-- Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function loadGoogleTagManager() {
+      if (window.__gtmLoaded) return;
+      window.__gtmLoaded = true;
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-52FVS76');
+    }
+    window.addEventListener('load', loadGoogleTagManager, { once: true });
+  </script>
+  <!-- End Google Tag Manager -->
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review the token a nightly ticket job presents. It should name one user, one project, and one task, and it should expire with the run.">
+  <meta name="keywords" content="agent security, scoped tokens, token broker, tool calling, oauth, least privilege, audit log, mcp, nightly jobs">
+  <meta name="author" content="Anthony Smith">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anthonysdigital.net/blog/posts/one-token-for-the-nightly-ticket-run.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://anthonysdigital.net/blog/posts/one-token-for-the-nightly-ticket-run.html">
+  <meta property="og:title" content="One Token for the Nightly Ticket Run — Anthony Smith">
+  <meta property="og:description" content="Review the token a nightly ticket job presents. It should name one user, one project, and one task, and it should expire with the run.">
+  <meta property="og:image" content="https://anthonysdigital.net/blog/images/one-token-for-the-nightly-ticket-run.webp">
+  <meta property="og:site_name" content="Anthony Smith — Principal Full Stack Engineer">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:author" content="Anthony Smith">
+  <meta property="article:section" content="AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@anthonys1760">
+  <meta name="twitter:title" content="One Token for the Nightly Ticket Run — Anthony Smith">
+  <meta name="twitter:description" content="Review the token a nightly ticket job presents. It should name one user, one project, and one task, and it should expire with the run.">
+  <meta name="twitter:image" content="https://anthonysdigital.net/blog/images/one-token-for-the-nightly-ticket-run.webp">
+
+  <title>One Token for the Nightly Ticket Run — Anthony Smith</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/blog/images/one-token-for-the-nightly-ticket-run.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/css/basic.css?v=20261128h">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/animate.css">
+  <link rel="stylesheet" href="/css/fontawesome.css">
+  <link rel="stylesheet" href="/css/brands.css">
+  <link rel="stylesheet" href="/css/solid.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
+  <link rel="stylesheet" href="/css/hero-theme.css?v=20261128k">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#4bffa5">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://anthonysdigital.net/blog/posts/one-token-for-the-nightly-ticket-run.html"
+    },
+    "headline": "One Token for the Nightly Ticket Run",
+    "description": "Review the token a nightly ticket job presents. It should name one user, one project, and one task, and it should expire with the run.",
+    "keywords": "agent security, scoped tokens, token broker, tool calling, oauth, least privilege, audit log, mcp, nightly jobs",
+    "articleSection": "AI",
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://anthonysdigital.net/blog/images/one-token-for-the-nightly-ticket-run.webp"
+    },
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "author": {
+      "@id": "https://anthonysdigital.net/#person"
+    },
+    "publisher": {
+      "@id": "https://anthonysdigital.net/#person"
+    },
+    "url": "https://anthonysdigital.net/blog/posts/one-token-for-the-nightly-ticket-run.html",
+    "isPartOf": {
+      "@type": "Blog",
+      "name": "Anthony Smith — Field Notes",
+      "url": "https://anthonysdigital.net/blog/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anthonysdigital.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Field Notes",
+      "item": "https://anthonysdigital.net/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "One Token for the Nightly Ticket Run",
+      "item": "https://anthonysdigital.net/blog/posts/one-token-for-the-nightly-ticket-run.html"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .post-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 150px 24px 100px;
+    }
+    .post-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      margin-bottom: 40px;
+      transition: color 0.2s;
+    }
+    .post-back:hover { color: #4bffa5; }
+    .post-header { margin-bottom: 40px; }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .post-category {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4bffa5;
+      background: rgba(75,255,165,0.1);
+      border: 1px solid rgba(75,255,165,0.25);
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+    .post-read, .post-date {
+      font-size: 12px;
+      color: rgba(255,255,255,0.62);
+    }
+    .post-title {
+      font-size: clamp(30px, 4vw, 40px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin: 0 0 20px;
+    }
+    .post-hero-img {
+      width: 100%;
+      height: auto;
+      background: #111;
+      border-radius: 12px;
+      margin-bottom: 48px;
+      max-height: 420px;
+      object-fit: cover;
+    }
+    .post-byline {
+      margin: -4px 0 18px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .post-byline time { color: rgba(255,255,255,0.62); }
+    .post-tldr {
+      margin: 0 0 28px;
+      padding: 12px 16px;
+      border-left: 3px solid #4bffa5;
+      background: rgba(75,255,165,0.07);
+      border-radius: 0 8px 8px 0;
+      color: rgba(255,255,255,0.86);
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+    .post-author,
+    .post-cta {
+      margin-top: 48px;
+      padding: 18px 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+    }
+    .post-author p,
+    .post-cta p {
+      margin: 0;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+    .post-author a,
+    .post-cta a { color: #4bffa5; text-decoration: none; }
+    .post-author a:hover,
+    .post-cta a:hover { text-decoration: underline; }
+    .post-body h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 40px 0 14px;
+    }
+    .post-body p {
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+    .post-body ul, .post-body ol {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      padding-left: 20px;
+      margin-bottom: 18px;
+    }
+    .post-body li { margin-bottom: 6px; }
+    .post-body ol li { padding-left: 4px; }
+    .post-body ol li::marker { color: #4bffa5; font-weight: 600; }
+    .post-body pre {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 20px 22px;
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre;
+      box-sizing: border-box;
+      margin: 24px 0;
+    }
+    .post-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.875rem;
+      color: #4bffa5;
+    }
+    .post-body pre code {
+      display: block;
+      white-space: pre;
+      overflow-wrap: normal;
+      word-wrap: normal;
+      color: #e6edf3;
+      background: transparent;
+    }
+    .post-body p code, .post-body li code {
+      background: rgba(75,255,165,0.08);
+      border: 1px solid rgba(75,255,165,0.15);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.875em;
+    }
+    .post-callout {
+      background: rgba(75,255,165,0.07);
+      border-left: 3px solid #4bffa5;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .post-figure {
+      margin: 32px 0;
+    }
+    .post-figure a { display: block; }
+    .post-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #14111f;
+    }
+    .post-figure figcaption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.62);
+      text-align: center;
+    }
+    .post-footer-nav {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    .post-footer-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #4bffa5;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .post-footer-nav a:hover { opacity: 0.75; }
+    @media (max-width: 600px) {
+      .post-title { font-size: clamp(30px, 4vw, 40px); }
+      .post-wrap { padding: 130px 18px 80px; }
+      .post-body pre { padding: 12px; }
+      .post-body pre code { font-size: 13px; }
+    }
+  </style>
+<link rel="stylesheet" href="/css/review-fixes.css?v=20261128h">
+</head>
+
+<body class="hero-themed">
+  <a class="skip" href="#main">Skip to content</a>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52FVS76" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="centrize full-width">
+      <div class="vertical-center">
+        <div class="spinner">
+          <div class="double-bounce1"></div>
+          <div class="double-bounce2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-page background (outside container to avoid clipping) -->
+  <div style="position:fixed;inset:0;z-index:0;pointer-events:none;">
+    <div class="hero-gradient-bg"></div>
+  </div>
+
+  <div class="container" style="position:relative;z-index:1;min-height:100vh;background:transparent;">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="head-top">
+        <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+        <div class="logo hover-masks-logo">
+          <a href="/index.html">
+            <span class="mask-lnk">Anthony <strong>Smith</strong></span>
+          </a>
+        </div>
+        <div class="top-menu hover-masks">
+          <div class="top-menu-nav">
+            <div class="menu-topmenu-container">
+              <ul class="menu">
+                <li class="menu-item"><a href="/index.html">Home</a></li>
+                <li class="menu-item"><a href="/about.html">About</a></li>
+                <li class="menu-item"><a href="/portfolio.html">Portfolio</a></li>
+                <li class="menu-item current-menu-item"><a href="/blog/" aria-current="page">Field Notes</a></li>
+                <li class="menu-item"><a href="/contact.html">Contact</a></li>
+              </ul>
+            </div>
+            <div class="top-menu-social" aria-label="Social links">
+              <a class="top-menu-social-link" href="https://github.com/anthonys1760?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub">
+                <span class="icon fab fa-github"></span><span class="label">GitHub</span>
+              </a>
+              <a class="top-menu-social-link" href="mailto:anthony.smith1760@gmail.com" aria-label="Email">
+                <span class="icon fas fa-envelope"></span><span class="label">Email</span>
+              </a>
+              <a class="top-menu-social-link" href="https://www.linkedin.com/in/anthony-smith-b1085389" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <span class="icon fab fa-linkedin"></span><span class="label">LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrapper" id="main">
+
+      <!-- Post Content -->
+      <article class="post-wrap">
+
+        <a href="/blog/" class="post-back">&larr; All posts</a>
+
+        <header class="post-header">
+          <div class="post-meta">
+            <span class="post-category">AI</span>
+            <span class="post-read">6 min read</span>
+          </div>
+          <h1 class="post-title">One Token for the Nightly Ticket Run</h1>
+          <p class="post-byline">By Anthony Smith · <time datetime="2026-12-28">December 28, 2026</time></p>
+          <p class="post-tldr"><strong>TL;DR:</strong> Review the token a nightly ticket job presents.</p>
+        </header>
+
+        <img class="post-hero-img" src="/blog/images/one-token-for-the-nightly-ticket-run.webp" alt="A key in a cylinder lock with other keys hanging from the same ring" width="1600" height="1068" fetchpriority="high">
+
+        <div class="post-body">
+          <p>Which token does the nightly ticket job present on the file-ticket call? The review should find a token the broker minted for that user, that project, and that run, not a key the process has held all week.</p>
+
+<p>The illustration is one nightly agent run that files tickets in a single project. Walk that path from the scheduler inward. At each boundary, name the check the application owns and what it refuses.</p>
+
+<h2>The scheduler does not hold the key</h2>
+
+<p>The job record names a user, a project, and the task <code>file-ticket</code>. It does not name a shared integration key. The scheduler refuses to enqueue the run if any of those three fields is missing, or if the project is not one this user may write.</p>
+
+<p>A long-lived key in the job environment fails this check. The worker should not see that key at all. The only credential it may receive is the one the broker returns for this run.</p>
+
+<h2>The token broker mints the run</h2>
+
+<p>The broker is the only component that can mint. It refuses the request unless the caller is the scheduler, the user still has write access on that project, and the task is one the tool registry allows for nightly runs. The token is short-lived. It binds subject, audience, and task, and it expires when the job window ends.</p>
+
+<p>Two OAuth mechanisms fit this broker. <a href="https://www.rfc-editor.org/rfc/rfc8707">RFC 8707</a> defines a resource indicator so a token can name one protected resource. <a href="https://www.rfc-editor.org/rfc/rfc8693">RFC 8693</a> defines token exchange, which the broker can use to trade a broader credential for a narrower one. The application still decides the binding. The prompt is not an input to that decision.</p>
+
+<ul><li>The resource is not the single project on the job.</li><li>The task is anything other than <code>file-ticket</code>.</li><li>The requested lifetime outlasts the job window.</li><li>The caller asks to reuse a token from an earlier run.</li><li>The user no longer has write access on the project.</li></ul>
+
+<div class="post-callout">A long-lived key shared by every run turns one bad tool call into access to everything that key can reach. The broker exists so that key never reaches the agent path.</div>
+
+<figure class="post-figure"><a href="/blog/images/one-token-for-the-nightly-ticket-run-fig1.svg"><img src="/blog/images/one-token-for-the-nightly-ticket-run-fig1.svg" alt="The scheduler requests a run token from the token broker, which returns a bound token to the agent runtime. The runtime files one ticket, the ticket API refuses a wrong audience or expiry, and the audit log records the run id without the token." width="1000" height="690" loading="lazy" decoding="async"></a><figcaption>Illustration: the nightly ticket job receives a token bound to one run, and the ticket API refuses a mismatch.</figcaption></figure>
+
+<h2>The runtime never sees a wider key</h2>
+
+<p>The sandbox receives the run token as a handle, not as text in the prompt. The renderer that builds the ticket body cannot read the token. If model output contains a credential-shaped string, the renderer drops that field before the ticket is stored.</p>
+
+<p>If this run calls an MCP server, the client presents the same run token. A static key in a connector config fails review. <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization">MCP authorization</a> is specified apart from the tool list. The application still decides who may mint, for which resource, and for how long.</p>
+
+<h2>The tool registry and the queue</h2>
+
+<p>Before the model runs, the registry installs one tool: file a ticket in this project. It does not install a project-list tool, a delete tool, or a generic HTTP tool. User text cannot add a tool. A call whose name is outside that set is refused before any network call.</p>
+
+<p>Filing a ticket is a write. The approval queue still applies when this project requires a person to confirm writes. A valid run token does not skip that queue. The queue checks the same user, project, and task the token carries, then allows or refuses the write.</p>
+
+<h2>The ticket API checks the token</h2>
+
+<p>The ticket API is the resource server in this illustration. It refuses the call unless the audience is this project, the scope allows <code>file-ticket</code>, the expiry is still ahead, and the run id matches an open job. Another project, another task, or a finished run is rejected even when the signature is valid.</p>
+
+<p><a href="https://www.rfc-editor.org/rfc/rfc9700">RFC 9700</a> is the OAuth 2.0 security best current practice. Use it as the checklist for audience, lifetime, and sender constraint. The ticket API enforces those checks. The model does not.</p>
+
+<pre><code class="language-javascript">function assertRunToken(token, job) {
+  if (!job.open) throw new Error("run closed");
+  if (token.sub !== job.userId) throw new Error("subject mismatch");
+  if (token.aud !== job.projectResource) throw new Error("audience mismatch");
+  if (token.task !== "file-ticket") throw new Error("task mismatch");
+  if (token.jti !== job.runId) throw new Error("run mismatch");
+  if (token.exp &lt;= Math.floor(Date.now() / 1000)) throw new Error("expired");
+}</code></pre>
+
+<figure class="post-figure"><a href="/blog/images/one-token-for-the-nightly-ticket-run-fig2.svg"><img src="/blog/images/one-token-for-the-nightly-ticket-run-fig2.svg" alt="Five credentials reach the ticket API gate. Only a run token for this project is allowed through to project tickets. A shared key, another project&#39;s token, an expired token, and a token for another task are refused." width="1000" height="510" loading="lazy" decoding="async"></a><figcaption>Illustration: the ticket API allows one bound run token and refuses every wider or stale credential.</figcaption></figure>
+
+<h2>The audit log closes the run</h2>
+
+<p>Each tool call writes one audit row: run id, token id, user, project, tool name, allow or refuse, and the ticket id when one is created. The row does not store the token value. When the job ends, the broker revokes the token or lets it expire. A later call that presents it is refused.</p>
+
+<h2>Ship the binding check this week</h2>
+
+<ol><li>Add a mint route that accepts only user id, project resource, task, and run id.</li><li>Fail worker startup when the environment still holds the shared integration key.</li><li>Run the binding check in the ticket client, and do not send the HTTP call when it fails.</li><li>Log allow or refuse with the run id. Never log the token string.</li></ol>
+        </div>
+
+        <aside class="post-cta" aria-label="Get in touch">
+          <p><strong>Want to work together?</strong> I am open to full-time roles and to contract or freelance work. <a href="/contact.html#contact-form">Get in touch</a> about a role or a project.</p>
+        </aside>
+
+        <nav class="post-footer-nav">
+          <a href="/blog/">&larr; Back to all posts</a>
+        </nav>
+
+      </article>
+
+      <!-- Footer -->
+      <footer class="footer" style="position:relative;z-index:2;">
+        <div class="copy"></div>
+        <div class="soc-box">
+          <div class="follow-label">Follow Me</div>
+          <div class="soc">
+            <a target="_blank" rel="noopener" href="https://github.com/anthonys1760?tab=repositories" aria-label="GitHub">
+              <span class="icon fab fa-github"></span>
+            </a>
+            <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/anthony-smith-b1085389" aria-label="LinkedIn">
+              <span class="icon fab fa-linkedin"></span>
+            </a>
+          </div>
+        </div>
+        <div class="clear"></div>
+      </footer>
+
+      <div class="lines">
+        <div class="line-col"></div><div class="line-col"></div><div class="line-col"></div>
+        <div class="line-col"></div><div class="line-col"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/jquery.min.js"></script>
+  <script src="/js/highlight.min.js"></script>
+  <script src="/js/highlight-http.min.js"></script>
+  <script src="/js/highlight-blog.js"></script>
+  <script src="/js/scripts.js?v=20261128h"></script>
+  <script src="/js/enhancements.js?v=20261128l"></script>
+
+<script
+  src="https://callcatch-api-neon.vercel.app/widget.js"
+  data-client="portfolio"
+  data-api="https://callcatch-api-neon.vercel.app"
+  data-theme="dark"
+  data-color="#4bffa5"
+  data-accent-ink="#071a10"
+  data-launcher="circle"
+  data-name="Anthony Smith"
+  data-greeting="Hi — ask me about Anthony's work, his products, or whether he's open to a role."
+  data-note="Answers come from Anthony's approved information."
+  data-fallback="Sorry — I can't reach the assistant right now. Please try again in a moment."
+  defer
+></script>
+</body>
+</html>

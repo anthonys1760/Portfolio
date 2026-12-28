@@ -1,5 +1,45 @@
 [
   {
+    "slug": "one-token-for-the-nightly-ticket-run",
+    "title": "One Token for the Nightly Ticket Run",
+    "excerpt": "Review the token a nightly ticket job presents. It should name one user, one project, and one task, and it should expire with the run.",
+    "category": "AI",
+    "readTime": "6 min",
+    "date": "December 28, 2026",
+    "dateISO": "2026-12-28",
+    "image": "/blog/images/one-token-for-the-nightly-ticket-run.webp",
+    "imageAlt": "A key in a cylinder lock with other keys hanging from the same ring",
+    "imageWidth": 1600,
+    "imageHeight": 1068,
+    "unsplashId": "1685886069739-c1b96bba7953",
+    "series": "agent-security",
+    "topicKey": "scoped-agent-tokens",
+    "format": "review",
+    "tags": [
+      "llm",
+      "agents",
+      "oauth"
+    ],
+    "inlineImages": [
+      {
+        "src": "/blog/images/one-token-for-the-nightly-ticket-run-fig1.svg",
+        "kind": "diagram",
+        "sha256": "b74b25dc79e3a684d2021977d591ed6810afd82cbf8432ba679216548fadeb78",
+        "width": 1000,
+        "height": 690,
+        "alt": "The scheduler requests a run token from the token broker, which returns a bound token to the agent runtime. The runtime files one ticket, the ticket API refuses a wrong audience or expiry, and the audit log records the run id without the token."
+      },
+      {
+        "src": "/blog/images/one-token-for-the-nightly-ticket-run-fig2.svg",
+        "kind": "diagram",
+        "sha256": "c4f00b05aefdd4a1e157514bfe4bbc4a5de19c5ae3a730c61b91832c8f4f5d78",
+        "width": 1000,
+        "height": 510,
+        "alt": "Five credentials reach the ticket API gate. Only a run token for this project is allowed through to project tickets. A shared key, another project's token, an expired token, and a token for another task are refused."
+      }
+    ]
+  },
+  {
     "slug": "where-tool-call-audit-logs-fail",
     "title": "Where Tool-Call Audit Logs Fail",
     "excerpt": "Every agent tool call needs a readable record of who asked, which tool ran, who approved it, and what came back, without a second copy of secrets.",
